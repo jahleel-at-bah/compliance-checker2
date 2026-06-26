@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2024 Form 1040 Rule Graph</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #dbe2ff;
+      display: grid;
+      grid-template-columns: minmax(880px, 1fr) 360px;
+      height: 100vh;
+    }
+    #canvasWrap {
+      overflow: auto;
+      border-right: 1px solid #26314f;
+      background: #070b16;
+    }
+    #graphSvg {
+      width: 100%;
+      min-width: 1800px;
+      min-height: 1200px;
+      height: 100%;
+    }
+    #side {
+      padding: 14px 16px;
+      overflow: auto;
+    }
+    .meta {
+      font-size: 12px;
+      color: #9db0ff;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .edge {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      color: #c6d3ff;
+    }
+    .edge:hover {
+      background: #1a2340;
+      border-color: #445ea8;
+    }
+    .edge.active {
+      background: #2d3b66;
+      border-color: #8fb2ff;
+      color: #ffffff;
+    }
+    .node-label {
+      font-size: 11px;
+      fill: #ffffff;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvasWrap">
+    <svg id="graphSvg" viewBox="0 0 2200 1400">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#7d93cf"></path>
+        </marker>
+      </defs>
+      <g id="edges"></g>
+      <g id="nodes"></g>
+    </svg>
+  </div>
+  <aside id="side">
+    <h2 style="margin: 4px 0 8px;">2024 Form 1040 Rule Graph</h2>
+    <div class="meta">
+      Click an edge in the list to highlight it in the graph.<br/>
+      Nodes are rules; edges represent producer-rule -> dependent-rule.
+    </div>
+    <div id="edgeList"></div>
+  </aside>
+  <script>
+    const data = {"nodes": [{"id": "1040_18_sum", "type": "SUM", "relationship_scope": "", "x": 380, "y": 80}, {"id": "1040_1z_sum", "type": "SUM", "relationship_scope": "", "x": 380, "y": 190}, {"id": "1040_21_sum", "type": "SUM", "relationship_scope": "", "x": 380, "y": 300}, {"id": "1040_25d_sum", "type": "SUM", "relationship_scope": "", "x": 380, "y": 410}, {"id": "1040_32_sum", "type": "SUM", "relationship_scope": "", "x": 380, "y": 520}, {"id": "1040_22_difference", "type": "MAX", "relationship_scope": "", "x": 680, "y": 80}, {"id": "1040_33_sum", "type": "SUM", "relationship_scope": "", "x": 680, "y": 190}, {"id": "1040_9_sum", "type": "SUM", "relationship_scope": "", "x": 680, "y": 300}, {"id": "1040_11_difference", "type": "DIFFERENCE", "relationship_scope": "", "x": 980, "y": 80}, {"id": "1040_24_sum", "type": "SUM", "relationship_scope": "", "x": 980, "y": 190}, {"id": "1040_15_difference", "type": "MAX", "relationship_scope": "", "x": 1280, "y": 80}, {"id": "1040_34_difference", "type": "DIFFERENCE", "relationship_scope": "", "x": 1280, "y": 190}, {"id": "1040_37_difference", "type": "DIFFERENCE", "relationship_scope": "", "x": 1280, "y": 300}, {"id": "1040_10_matches_schedule1_26", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 80}, {"id": "1040_13_from_8995_or_8995a", "type": "ANY_OF", "relationship_scope": "cross_form", "x": 1580, "y": 190}, {"id": "1040_14_sum_subfields", "type": "SUM", "relationship_scope": "", "x": 1580, "y": 300}, {"id": "1040_17_matches_schedule2_3", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 410}, {"id": "1040_19_from_schedule8812", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 520}, {"id": "1040_1a_sum_w2_box1", "type": "SUM", "relationship_scope": "cross_form", "x": 1580, "y": 630}, {"id": "1040_1e_matches_2441_26", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 740}, {"id": "1040_1f_matches_8839_29", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 850}, {"id": "1040_1g_matches_8919_6", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 960}, {"id": "1040_20_matches_schedule3_8", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 1070}, {"id": "1040_23_matches_schedule2_21", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 1180}, {"id": "1040_25a_sum_w2_withholding", "type": "SUM", "relationship_scope": "cross_form", "x": 1580, "y": 1290}, {"id": "1040_25b_sum_1099_withholding", "type": "SUM", "relationship_scope": "cross_form", "x": 1580, "y": 1400}, {"id": "1040_28_from_schedule8812", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 1510}, {"id": "1040_29_matches_8863_8", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 1620}, {"id": "1040_31_matches_schedule3_15", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 1730}, {"id": "1040_8_matches_schedule1_10", "type": "EQUALS", "relationship_scope": "cross_form", "x": 1580, "y": 1840}], "edges": [{"source": "1040_9_sum", "target": "1040_11_difference"}, {"source": "1040_10_matches_schedule1_26", "target": "1040_11_difference"}, {"source": "1040_11_difference", "target": "1040_15_difference"}, {"source": "1040_14_sum_subfields", "target": "1040_15_difference"}, {"source": "1040_17_matches_schedule2_3", "target": "1040_18_sum"}, {"source": "1040_1a_sum_w2_box1", "target": "1040_1z_sum"}, {"source": "1040_1e_matches_2441_26", "target": "1040_1z_sum"}, {"source": "1040_1f_matches_8839_29", "target": "1040_1z_sum"}, {"source": "1040_1g_matches_8919_6", "target": "1040_1z_sum"}, {"source": "1040_19_from_schedule8812", "target": "1040_21_sum"}, {"source": "1040_20_matches_schedule3_8", "target": "1040_21_sum"}, {"source": "1040_18_sum", "target": "1040_22_difference"}, {"source": "1040_21_sum", "target": "1040_22_difference"}, {"source": "1040_22_difference", "target": "1040_24_sum"}, {"source": "1040_23_matches_schedule2_21", "target": "1040_24_sum"}, {"source": "1040_25a_sum_w2_withholding", "target": "1040_25d_sum"}, {"source": "1040_25b_sum_1099_withholding", "target": "1040_25d_sum"}, {"source": "1040_28_from_schedule8812", "target": "1040_32_sum"}, {"source": "1040_29_matches_8863_8", "target": "1040_32_sum"}, {"source": "1040_31_matches_schedule3_15", "target": "1040_32_sum"}, {"source": "1040_25d_sum", "target": "1040_33_sum"}, {"source": "1040_32_sum", "target": "1040_33_sum"}, {"source": "1040_33_sum", "target": "1040_34_difference"}, {"source": "1040_24_sum", "target": "1040_34_difference"}, {"source": "1040_24_sum", "target": "1040_37_difference"}, {"source": "1040_33_sum", "target": "1040_37_difference"}, {"source": "1040_1z_sum", "target": "1040_9_sum"}, {"source": "1040_8_matches_schedule1_10", "target": "1040_9_sum"}], "producer_of": {"1040:0:10": "1040_10_matches_schedule1_26", "1040:0:11": "1040_11_difference", "1040:0:13": "1040_13_from_8995_or_8995a", "1040:0:14": "1040_14_sum_subfields", "1040:0:15": "1040_15_difference", "1040:0:17": "1040_17_matches_schedule2_3", "1040:0:18": "1040_18_sum", "1040:0:19": "1040_19_from_schedule8812", "1040:0:1a": "1040_1a_sum_w2_box1", "1040:0:1e": "1040_1e_matches_2441_26", "1040:0:1f": "1040_1f_matches_8839_29", "1040:0:1g": "1040_1g_matches_8919_6", "1040:0:1z": "1040_1z_sum", "1040:0:20": "1040_20_matches_schedule3_8", "1040:0:21": "1040_21_sum", "1040:0:22": "1040_22_difference", "1040:0:23": "1040_23_matches_schedule2_21", "1040:0:24": "1040_24_sum", "1040:0:25a": "1040_25a_sum_w2_withholding", "1040:0:25b": "1040_25b_sum_1099_withholding", "1040:0:25d": "1040_25d_sum", "1040:0:28": "1040_28_from_schedule8812", "1040:0:29": "1040_29_matches_8863_8", "1040:0:31": "1040_31_matches_schedule3_15", "1040:0:32": "1040_32_sum", "1040:0:33": "1040_33_sum", "1040:0:34": "1040_34_difference", "1040:0:37": "1040_37_difference", "1040:0:8": "1040_8_matches_schedule1_10", "1040:0:9": "1040_9_sum"}};
+    const byId = new Map(data.nodes.map(n => [n.id, n]));
+
+    const nodeColors = {
+      SUM: "#2f6fed",
+      DIFFERENCE: "#d87b1f",
+      EQUALS: "#1f9d6e",
+      MAX: "#a75aff",
+      MIN: "#a75aff",
+      CONDITIONAL: "#8f2ca8",
+      LOOKUP: "#8a4f1d",
+      DEFAULT: "#3f4f76"
+    };
+
+    const edgesGroup = document.getElementById("edges");
+    const nodesGroup = document.getElementById("nodes");
+    const edgeList = document.getElementById("edgeList");
+
+    function createNode(node) {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", node.x);
+      rect.setAttribute("y", node.y);
+      rect.setAttribute("width", 230);
+      rect.setAttribute("height", 52);
+      rect.setAttribute("rx", 8);
+      rect.setAttribute("fill", nodeColors[node.type] || nodeColors.DEFAULT);
+      rect.setAttribute("stroke", "#dce6ff");
+      rect.setAttribute("stroke-opacity", "0.2");
+
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      title.setAttribute("x", node.x + 10);
+      title.setAttribute("y", node.y + 22);
+      title.setAttribute("class", "node-label");
+      title.textContent = node.id;
+
+      const subtype = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      subtype.setAttribute("x", node.x + 10);
+      subtype.setAttribute("y", node.y + 40);
+      subtype.setAttribute("class", "node-label");
+      subtype.setAttribute("fill", "#d7e4ff");
+      subtype.textContent = node.relationship_scope ? `${node.type} (${node.relationship_scope})` : node.type;
+
+      g.appendChild(rect);
+      g.appendChild(title);
+      g.appendChild(subtype);
+      nodesGroup.appendChild(g);
+    }
+
+    function createEdge(edge, index) {
+      const source = byId.get(edge.source);
+      const target = byId.get(edge.target);
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+
+      const sx = source.x + 230;
+      const sy = source.y + 26;
+      const tx = target.x;
+      const ty = target.y + 26;
+      const c1x = sx + 60;
+      const c2x = tx - 60;
+      line.setAttribute("d", `M ${sx} ${sy} C ${c1x} ${sy}, ${c2x} ${ty}, ${tx} ${ty}`);
+      line.setAttribute("stroke", "#7d93cf");
+      line.setAttribute("stroke-width", "2");
+      line.setAttribute("fill", "none");
+      line.setAttribute("marker-end", "url(#arrow)");
+      line.dataset.edgeId = String(index);
+      edgesGroup.appendChild(line);
+
+      const item = document.createElement("div");
+      item.className = "edge";
+      item.textContent = `${index + 1}. ${edge.source} -> ${edge.target}`;
+      item.dataset.edgeId = String(index);
+      item.addEventListener("click", () => activateEdge(index));
+      edgeList.appendChild(item);
+    }
+
+    function activateEdge(index) {
+      document.querySelectorAll(".edge").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll("path[data-edge-id]").forEach(path => {
+        path.setAttribute("stroke", "#7d93cf");
+        path.setAttribute("stroke-width", "2");
+      });
+
+      const edgeItem = document.querySelector(`.edge[data-edge-id='${index}']`);
+      const edgePath = document.querySelector(`path[data-edge-id='${index}']`);
+      if (edgeItem) edgeItem.classList.add("active");
+      if (edgePath) {
+        edgePath.setAttribute("stroke", "#ffd166");
+        edgePath.setAttribute("stroke-width", "4");
+      }
+    }
+
+    data.nodes.forEach(createNode);
+    data.edges.forEach(createEdge);
+  </script>
+</body>
+</html>
