@@ -1,15 +1,30 @@
 # compliance-checker
 
-Starter artifacts for 2024 Form 1040 relationship extraction:
+This repo is organized around reproducible DAG traversal for tax rule validation.
 
-- Official IRS PDF: `reference/irs/2024/f1040--2024.pdf`
-- Sample rule+dependency graph: `sample_1040_2024_relationship_graph.json`
-- Visual graph + edge list: `visualizations/sample_1040_2024_rule_graph.md`
-- Interactive HTML graph: `visualizations/sample_1040_2024_rule_graph.html`
+## Core Inputs/Outputs
 
-Deterministic graph generation:
+- Source form PDF: `reference/irs/2024/f1040--2024.pdf`
+- Generated ruleset: `sample_1040_2024_relationship_graph.json`
+- Traversal-ready graph JSON: `sample_1040_2024_traversal_graph.json`
+- DAG visualization: `visualizations/1040_traversal_dag.html`
 
-- Generate rules from explicit Form 1040 text patterns: `python scripts/generate_1040_relationship_graph.py`
-- Regenerate visualization artifacts: `python visualizations/generate_rule_graph_viz.py`
-- Generate line-by-line audit checklist: `python scripts/generate_1040_line_audit.py`
-- Extraction lessons/checklist for future forms: `docs/relationship_graph_extraction_lessons.md`
+## Rebuild (end-to-end)
+
+1. Generate deterministic relationships from form text:
+   - `python scripts/generate_1040_relationship_graph.py`
+2. Build traversal-ready DAG artifact:
+   - `python scripts/generate_1040_traversal_json.py`
+3. Render interactive DAG HTML:
+   - `python scripts/visualize_traversal_dag.py`
+
+## Run Validation on Any Year/Form
+
+- Use generic Kahn traversal + root-cause tagging:
+  - `python scripts/run_kahn_validation.py --ruleset <ruleset.json> --facts <facts.json> --output <result.json>`
+
+## Notes
+
+- Traversal/evaluation is generic; rule extraction is currently 1040-focused.
+- Heuristic design lessons for extending to new years/forms:
+  - `docs/relationship_graph_extraction_lessons.md`
