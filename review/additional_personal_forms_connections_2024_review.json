@@ -1,0 +1,1930 @@
+{
+  "metadata": {
+    "description": "Review-only candidate connections extracted from additional 2024 personal-return forms.",
+    "reference_folder": "reference/irs/2024",
+    "generated_from_files": [
+      "f1040x--2024.pdf",
+      "f1116--2024.pdf",
+      "f2106--2024.pdf",
+      "f2210--2024.pdf",
+      "f2441--2024.pdf",
+      "f2555--2024.pdf",
+      "f3903--2024.pdf",
+      "f4137--2024.pdf",
+      "f4684--2024.pdf",
+      "f5329--2024.pdf",
+      "f5695--2024.pdf",
+      "f6251--2024.pdf",
+      "f8396--2024.pdf",
+      "f8606--2024.pdf",
+      "f8853--2024.pdf",
+      "f8863--2024.pdf",
+      "f8880--2024.pdf",
+      "f8889--2024.pdf",
+      "f8949--2024.pdf",
+      "f8959--2024.pdf",
+      "f8960--2024.pdf",
+      "f8962--2024.pdf",
+      "f8995--2024.pdf",
+      "f8995a--2024.pdf",
+      "fw2--2024.pdf"
+    ],
+    "compared_against_ruleset": "graphs/current/relationships_graph.json",
+    "directionality_rule": "Ignored parent-placement language and kept arithmetic rules.",
+    "note": "Do not merge automatically; review and approve candidates first."
+  },
+  "counts": {
+    "raw_candidates": 108,
+    "deduped_candidates": 108,
+    "new_candidates_not_in_graph": 108,
+    "excluded_directional_refs": 0
+  },
+  "excluded_directional_references": [],
+  "candidates": [
+    {
+      "source_pdf": "reference/irs/2024/f1040x--2024.pdf",
+      "source_form": "1040X",
+      "source_line": "11",
+      "source_key": "1040X:0:11",
+      "target_form": "1040X",
+      "target_line": "11",
+      "target_key": "1040X:0:11",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "1040X:0:8",
+        "1040X:0:10"
+      ],
+      "source_text": "11 Total tax. Add lines 8 and 10 . . . . . . . . . . . . . . 11",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f1040x--2024.pdf",
+      "source_form": "1040X",
+      "source_line": "17",
+      "source_key": "1040X:0:17",
+      "target_form": "1040X",
+      "target_line": "17",
+      "target_key": "1040X:0:17",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "1040X:0:12",
+        "1040X:0:13",
+        "1040X:0:14",
+        "1040X:0:15",
+        "1040X:0:16"
+      ],
+      "source_text": "17 Total payments. Add lines 12 through 15, column C, and line 16 . . . . . . . . . . . . . 17",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f1116--2024.pdf",
+      "source_form": "1116",
+      "source_line": "6",
+      "source_key": "1116:0:6",
+      "target_form": "1116",
+      "target_line": "6",
+      "target_key": "1116:0:6",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "1116:0:2",
+        "1116:0:3g",
+        "1116:0:4a",
+        "1116:0:4b",
+        "1116:0:5"
+      ],
+      "source_text": "6 Add lines 2, 3g, 4a, 4b, and 5 . . . . . . . 6",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f1116--2024.pdf",
+      "source_form": "1116",
+      "source_line": "11",
+      "source_key": "1116:0:11",
+      "target_form": "1116",
+      "target_line": "11",
+      "target_key": "1116:0:11",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "1116:0:9",
+        "1116:0:10"
+      ],
+      "source_text": "11 Add lines 9 and 10 . . . . . . . . . . . . . . . . . . 11",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f1116--2024.pdf",
+      "source_form": "1116",
+      "source_line": "14",
+      "source_key": "1116:0:14",
+      "target_form": "1116",
+      "target_line": "14",
+      "target_key": "1116:0:14",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "1116:0:11",
+        "1116:0:12",
+        "1116:0:13"
+      ],
+      "source_text": "14 Combine lines 11, 12, and 13. This is the total amount of foreign taxes available for credit . . . . . 14",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f1116--2024.pdf",
+      "source_form": "1116",
+      "source_line": "20",
+      "source_key": "1116:0:20",
+      "target_form": "1040",
+      "target_line": "16",
+      "target_key": "1040:0:16",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1040:0:16"
+      ],
+      "suggested_target": "1116:0:20",
+      "source_text": "20 Individuals: Enter the total of Form 1040, 1040-SR, or 1040-NR, line 16, and Schedule 2 (Form 1040),",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f1116--2024.pdf",
+      "source_form": "1116",
+      "source_line": "23",
+      "source_key": "1116:0:23",
+      "target_form": "1116",
+      "target_line": "23",
+      "target_key": "1116:0:23",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "1116:0:21",
+        "1116:0:22"
+      ],
+      "source_text": "23 Add lines 21 and 22 . . . . . . . . . . . . . . . . . . . . . . . . . . . 23",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f1116--2024.pdf",
+      "source_form": "1116",
+      "source_line": "32",
+      "source_key": "1116:0:32",
+      "target_form": "1116",
+      "target_line": "32",
+      "target_key": "1116:0:32",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "1116:0:25",
+        "1116:0:26",
+        "1116:0:27",
+        "1116:0:28",
+        "1116:0:29",
+        "1116:0:30",
+        "1116:0:31"
+      ],
+      "source_text": "32 Add lines 25 through 31 . . . . . . . . . . . . . . . . . . . . . . . . . 32",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f1116--2024.pdf",
+      "source_form": "1116",
+      "source_line": "35",
+      "source_key": "1116:0:35",
+      "target_form": "ScheduleG",
+      "target_line": "2a",
+      "target_key": "ScheduleG:0:2a",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "ScheduleG:0:2a"
+      ],
+      "suggested_target": "1116:0:35",
+      "source_text": "line 1; Form 1041, Schedule G, line 2a; or Form 990-T, Part III, line 1a . . . . . . . . . . . 35",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2106--2024.pdf",
+      "source_form": "2106",
+      "source_line": "6",
+      "source_key": "2106:0:6",
+      "target_form": "2106",
+      "target_line": "6",
+      "target_key": "2106:0:6",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2106:0:1",
+        "2106:0:2",
+        "2106:0:3",
+        "2106:0:4"
+      ],
+      "source_text": "6 Total expenses. In Column A, add lines 1 through 4 and enter the result. In Column",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2106--2024.pdf",
+      "source_form": "2106",
+      "source_line": "17",
+      "source_key": "2106:0:17",
+      "target_form": "2106",
+      "target_line": "17",
+      "target_key": "2106:0:17",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2106:0:13",
+        "2106:0:16",
+        "2106:0:12"
+      ],
+      "source_text": "17 Other miles. Add lines 13 and 16 and subtract the total from line 12 . . 17 miles miles",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2106--2024.pdf",
+      "source_form": "2106",
+      "source_line": "26",
+      "source_key": "2106:0:26",
+      "target_form": "2106",
+      "target_line": "26",
+      "target_key": "2106:0:26",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2106:0:23",
+        "2106:0:24c",
+        "2106:0:25"
+      ],
+      "source_text": "26 Add lines 23, 24c, and 25 . . . . . . . 26",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2106--2024.pdf",
+      "source_form": "2106",
+      "source_line": "29",
+      "source_key": "2106:0:29",
+      "target_form": "2106",
+      "target_line": "29",
+      "target_key": "2106:0:29",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2106:0:27",
+        "2106:0:28"
+      ],
+      "source_text": "29 Add lines 27 and 28. Enter total here and on line 1 29",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2106--2024.pdf",
+      "source_form": "2106",
+      "source_line": "35",
+      "source_key": "2106:0:35",
+      "target_form": "2106",
+      "target_line": "35",
+      "target_key": "2106:0:35",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2106:0:31",
+        "2106:0:34"
+      ],
+      "source_text": "35 Add lines 31 and 34 . . . . . . . . . 35",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2210--2024.pdf",
+      "source_form": "2210",
+      "source_line": "1",
+      "source_key": "2210:0:1",
+      "target_form": "1040",
+      "target_line": "22",
+      "target_key": "1040:0:22",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1040:0:22"
+      ],
+      "suggested_target": "2210:0:1",
+      "source_text": "1 Enter your 2024 tax after credits from Form 1040, 1040-SR, or 1040-NR, line 22. (See the",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2210--2024.pdf",
+      "source_form": "2210",
+      "source_line": "4",
+      "source_key": "2210:0:4",
+      "target_form": "2210",
+      "target_line": "4",
+      "target_key": "2210:0:4",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2210:0:1",
+        "2210:0:2",
+        "2210:0:3"
+      ],
+      "source_text": "4 Current year tax. Combine lines 1, 2, and 3. If less than $1,000, stop; you don\u2019t owe a penalty.",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2210--2024.pdf",
+      "source_form": "2210",
+      "source_line": "13",
+      "source_key": "2210:0:13",
+      "target_form": "2210",
+      "target_line": "13",
+      "target_key": "2210:0:13",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2210:0:11",
+        "2210:0:12"
+      ],
+      "source_text": "13 Add lines 11 and 12 . . . . . . . . . . . 13",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2210--2024.pdf",
+      "source_form": "2210",
+      "source_line": "10",
+      "source_key": "2210:0:10",
+      "target_form": "2210",
+      "target_line": "10",
+      "target_key": "2210:0:10",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2210:0:8",
+        "2210:0:9"
+      ],
+      "source_text": "10 Add lines 8 and 9 . . . . . . . . . . . . 10",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2210--2024.pdf",
+      "source_form": "2210",
+      "source_line": "17",
+      "source_key": "2210:0:17",
+      "target_form": "2210",
+      "target_line": "17",
+      "target_key": "2210:0:17",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2210:0:14",
+        "2210:0:15",
+        "2210:0:16"
+      ],
+      "source_text": "17 Total tax. Add lines 14, 15, and 16 . . . . . . 17",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2210--2024.pdf",
+      "source_form": "2210",
+      "source_line": "26",
+      "source_key": "2210:0:26",
+      "target_form": "2210",
+      "target_line": "26",
+      "target_key": "2210:0:26",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2210:0:24",
+        "2210:0:25"
+      ],
+      "source_text": "26 Add lines 24 and 25 . . . . . . . . . . . 26",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2210--2024.pdf",
+      "source_form": "2210",
+      "source_line": "36",
+      "source_key": "2210:0:36",
+      "target_form": "2210",
+      "target_line": "36",
+      "target_key": "2210:0:36",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2210:0:33",
+        "2210:0:35"
+      ],
+      "source_text": "36 Add lines 33 and 35. Enter here and on line 15 above 36",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2441--2024.pdf",
+      "source_form": "2441",
+      "source_line": "7",
+      "source_key": "2441:0:7",
+      "target_form": "1040",
+      "target_line": "11",
+      "target_key": "1040:0:11",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1040:0:11"
+      ],
+      "suggested_target": "2441:0:7",
+      "source_text": "7 Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 11 . . . 7",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2441--2024.pdf",
+      "source_form": "2441",
+      "source_line": "9c",
+      "source_key": "2441:0:9c",
+      "target_form": "2441",
+      "target_line": "9c",
+      "target_key": "2441:0:9c",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2441:0:9a",
+        "2441:0:9b"
+      ],
+      "source_text": "c Add lines 9a and 9b and enter the result . . . . . . . . . . . . . . . . . . 9c",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2441--2024.pdf",
+      "source_form": "2441",
+      "source_line": "15",
+      "source_key": "2441:0:15",
+      "target_form": "2441",
+      "target_line": "15",
+      "target_key": "2441:0:15",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2441:0:12",
+        "2441:0:13",
+        "2441:0:14"
+      ],
+      "source_text": "15 Combine lines 12 through 14. See instructions . . . . . . . . . . . . . . . . 15",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2441--2024.pdf",
+      "source_form": "2441",
+      "source_line": "26",
+      "source_key": "2441:0:26",
+      "target_form": "1040",
+      "target_line": "1e",
+      "target_key": "1040:0:1e",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1040:0:1e"
+      ],
+      "suggested_target": "2441:0:26",
+      "source_text": "on Form 1040, 1040-SR, or 1040-NR, line 1e . . . . . . . . . . . . . . . . . 26",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2441--2024.pdf",
+      "source_form": "2441",
+      "source_line": "28",
+      "source_key": "2441:0:28",
+      "target_form": "2441",
+      "target_line": "28",
+      "target_key": "2441:0:28",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2441:0:24",
+        "2441:0:25"
+      ],
+      "source_text": "28 Add lines 24 and 25 . . . . . . . . . . . . . . . . . . . . . . . . . 28",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2555--2024.pdf",
+      "source_form": "2555",
+      "source_line": "22g",
+      "source_key": "2555:0:22g",
+      "target_form": "2555",
+      "target_line": "22g",
+      "target_key": "2555:0:22g",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2555:0:22a",
+        "2555:0:22b",
+        "2555:0:22c",
+        "2555:0:22d",
+        "2555:0:22e",
+        "2555:0:22f"
+      ],
+      "source_text": "g Add lines 22a through 22f . . . . . . . . . . . . . . . . . . . . . . . . . 22g",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2555--2024.pdf",
+      "source_form": "2555",
+      "source_line": "24",
+      "source_key": "2555:0:24",
+      "target_form": "2555",
+      "target_line": "24",
+      "target_key": "2555:0:24",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2555:0:19",
+        "2555:0:21d",
+        "2555:0:22g",
+        "2555:0:23"
+      ],
+      "source_text": "24 Add lines 19 through 21d, line 22g, and line 23 . . . . . . . . . . . . . . . . . . 24",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2555--2024.pdf",
+      "source_form": "2555",
+      "source_line": "43",
+      "source_key": "2555:0:43",
+      "target_form": "2555",
+      "target_line": "43",
+      "target_key": "2555:0:43",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2555:0:36",
+        "2555:0:42"
+      ],
+      "source_text": "43 Add lines 36 and 42 . . . . . . . . . . . . . . . . . . . . . . . . . . . 43",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f2555--2024.pdf",
+      "source_form": "2555",
+      "source_line": "50",
+      "source_key": "2555:0:50",
+      "target_form": "2555",
+      "target_line": "50",
+      "target_key": "2555:0:50",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "2555:0:48",
+        "2555:0:49"
+      ],
+      "source_text": "50 Housing deduction. Add lines 48 and 49. Enter the total here and on Schedule 1 (Form 1040), line",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f3903--2024.pdf",
+      "source_form": "3903",
+      "source_line": "3",
+      "source_key": "3903:0:3",
+      "target_form": "3903",
+      "target_line": "3",
+      "target_key": "3903:0:3",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "3903:0:1",
+        "3903:0:2"
+      ],
+      "source_text": "3 Add lines 1 and 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4137--2024.pdf",
+      "source_form": "4137",
+      "source_line": "4",
+      "source_key": "4137:0:4",
+      "target_form": "1040",
+      "target_line": "1c",
+      "target_key": "1040:0:1c",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1040:0:1c"
+      ],
+      "suggested_target": "4137:0:4",
+      "source_text": "4 Subtract line 3 from line 2. Include as income on Form 1040, 1040-SR, or 1040-NR, line 1c. (See",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4137--2024.pdf",
+      "source_form": "4137",
+      "source_line": "13",
+      "source_key": "4137:0:13",
+      "target_form": "4137",
+      "target_line": "13",
+      "target_key": "4137:0:13",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "4137:0:11",
+        "4137:0:12"
+      ],
+      "source_text": "13 Add lines 11 and 12. Include as tax on Schedule 2 (Form 1040), line 5, or Form 1040-SS, Part I, line 6.",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "16",
+      "source_key": "4684:0:16",
+      "target_form": "4684",
+      "target_line": "16",
+      "target_key": "4684:0:16",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "4684:0:13",
+        "4684:0:15"
+      ],
+      "source_text": "16 Add lines 13 and 15. Subtract the result from line 14 . . . . . . . . . . . . . . . . . . . 16",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "17",
+      "source_key": "4684:0:17",
+      "target_form": "1040",
+      "target_line": "11",
+      "target_key": "1040:0:11",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1040:0:11"
+      ],
+      "suggested_target": "4684:0:17",
+      "source_text": "17 Enter 10% of your adjusted gross income from Form 1040, 1040-SR, or 1040-NR, line 11. Estates and trusts, see",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "31",
+      "source_key": "4684:0:31",
+      "target_form": "4684",
+      "target_line": "31",
+      "target_key": "4684:0:31",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "4684:0:30"
+      ],
+      "source_text": "31 Combine line 30, columns (b)(i) and (c). Enter the net gain or (loss) here and on Form 4797, line 14. If Form 4797 is",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "31",
+      "source_key": "4684:0:31",
+      "target_form": "4797",
+      "target_line": "14",
+      "target_key": "4797:0:14",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "4797:0:14"
+      ],
+      "suggested_target": "4684:0:31",
+      "source_text": "31 Combine line 30, columns (b)(i) and (c). Enter the net gain or (loss) here and on Form 4797, line 14. If Form 4797 is",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "33",
+      "source_key": "4684:0:33",
+      "target_form": "4797",
+      "target_line": "32",
+      "target_key": "4797:0:32",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "4797:0:32"
+      ],
+      "suggested_target": "4684:0:33",
+      "source_text": "33 Casualty or theft gains from Form 4797, line 32 . . . . . . . . . . . . . . . . . . . . . . . . . 33",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "36",
+      "source_key": "4684:0:36",
+      "target_form": "4684",
+      "target_line": "36",
+      "target_key": "4684:0:36",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "4684:0:33",
+        "4684:0:34"
+      ],
+      "source_text": "36 Total gains. Add lines 33 and 34, column (c) . . . . . . . . . . . . . . . . . . . . . . 36",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "39",
+      "source_key": "4684:0:39",
+      "target_form": "4684",
+      "target_line": "39",
+      "target_key": "4684:0:39",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "4684:0:36",
+        "4684:0:37"
+      ],
+      "source_text": "39 If the loss on line 37 is less than or equal to the gain on line 36, combine lines 36 and 37 and enter here. Partnerships,",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "39",
+      "source_key": "4684:0:39",
+      "target_form": "4797",
+      "target_line": "3",
+      "target_key": "4797:0:3",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "4797:0:3"
+      ],
+      "suggested_target": "4684:0:39",
+      "source_text": "see the Note below. All others, enter this amount on Form 4797, line 3 . . . . . . . . . . . . . . 39",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "43",
+      "source_key": "4684:0:43",
+      "target_form": "4684",
+      "target_line": "43",
+      "target_key": "4684:0:43",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "4684:0:40",
+        "4684:0:41",
+        "4684:0:42"
+      ],
+      "source_text": "43 Add lines 40, 41, and 42 . . . . . . . . . . . . . . . . . . . . 43",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f4684--2024.pdf",
+      "source_form": "4684",
+      "source_line": "50",
+      "source_key": "4684:0:50",
+      "target_form": "4684",
+      "target_line": "50",
+      "target_key": "4684:0:50",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "4684:0:48",
+        "4684:0:49"
+      ],
+      "source_text": "50 Add lines 48 and 49. This is your total recovery . . . . . . . . . . . . . . 50",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "13",
+      "source_key": "5329:0:13",
+      "target_form": "5329",
+      "target_line": "13",
+      "target_key": "5329:0:13",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:10",
+        "5329:0:11",
+        "5329:0:12"
+      ],
+      "source_text": "13 Add lines 10, 11, and 12 . . . . . . . . . . . . . . . . . . . . . . . . . . 13",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "16",
+      "source_key": "5329:0:16",
+      "target_form": "5329",
+      "target_line": "16",
+      "target_key": "5329:0:16",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:14",
+        "5329:0:15"
+      ],
+      "source_text": "16 Total excess contributions. Add lines 14 and 15 . . . . . . . . . . . . . . . . . . 16",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "21",
+      "source_key": "5329:0:21",
+      "target_form": "5329",
+      "target_line": "21",
+      "target_key": "5329:0:21",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:19",
+        "5329:0:20"
+      ],
+      "source_text": "21 Add lines 19 and 20 . . . . . . . . . . . . . . . . . . . . . . . . . . . 21",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "24",
+      "source_key": "5329:0:24",
+      "target_form": "5329",
+      "target_line": "24",
+      "target_key": "5329:0:24",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:22",
+        "5329:0:23"
+      ],
+      "source_text": "24 Total excess contributions. Add lines 22 and 23 . . . . . . . . . . . . . . . . . . 24",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "29",
+      "source_key": "5329:0:29",
+      "target_form": "5329",
+      "target_line": "29",
+      "target_key": "5329:0:29",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:27",
+        "5329:0:28"
+      ],
+      "source_text": "29 Add lines 27 and 28 . . . . . . . . . . . . . . . . . . . . . . . . . . . 29",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "32",
+      "source_key": "5329:0:32",
+      "target_form": "5329",
+      "target_line": "32",
+      "target_key": "5329:0:32",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:30",
+        "5329:0:31"
+      ],
+      "source_text": "32 Total excess contributions. Add lines 30 and 31 . . . . . . . . . . . . . . . . . . 32",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "36",
+      "source_key": "5329:0:36",
+      "target_form": "8853",
+      "target_line": "8",
+      "target_key": "8853:0:8",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "8853:0:8"
+      ],
+      "suggested_target": "5329:0:36",
+      "source_text": "36 2024 distributions from your Archer MSAs from Form 8853, line 8 . . . . 36",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "37",
+      "source_key": "5329:0:37",
+      "target_form": "5329",
+      "target_line": "37",
+      "target_key": "5329:0:37",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:35",
+        "5329:0:36"
+      ],
+      "source_text": "37 Add lines 35 and 36 . . . . . . . . . . . . . . . . . . . . . . . . . . . 37",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "40",
+      "source_key": "5329:0:40",
+      "target_form": "5329",
+      "target_line": "40",
+      "target_key": "5329:0:40",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:38",
+        "5329:0:39"
+      ],
+      "source_text": "40 Total excess contributions. Add lines 38 and 39 . . . . . . . . . . . . . . . . . . 40",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "44",
+      "source_key": "5329:0:44",
+      "target_form": "8889",
+      "target_line": "16",
+      "target_key": "8889:0:16",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "8889:0:16"
+      ],
+      "suggested_target": "5329:0:44",
+      "source_text": "44 2024 distributions from your HSAs from Form 8889, line 16 . . . . . . 44",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "45",
+      "source_key": "5329:0:45",
+      "target_form": "5329",
+      "target_line": "45",
+      "target_key": "5329:0:45",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:43",
+        "5329:0:44"
+      ],
+      "source_text": "45 Add lines 43 and 44 . . . . . . . . . . . . . . . . . . . . . . . . . . . 45",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "48",
+      "source_key": "5329:0:48",
+      "target_form": "5329",
+      "target_line": "48",
+      "target_key": "5329:0:48",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:46",
+        "5329:0:47"
+      ],
+      "source_text": "48 Total excess contributions. Add lines 46 and 47 . . . . . . . . . . . . . . . . . . 48",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5329--2024.pdf",
+      "source_form": "5329",
+      "source_line": "55",
+      "source_key": "5329:0:55",
+      "target_form": "5329",
+      "target_line": "55",
+      "target_key": "5329:0:55",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5329:0:54a",
+        "5329:0:54b"
+      ],
+      "source_text": "55 Add lines 54a and 54b. Include the total on Schedule 2 (Form 1040), line 8, or Form 1041, Schedule",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5695--2024.pdf",
+      "source_form": "5695",
+      "source_line": "6a",
+      "source_key": "5695:0:6a",
+      "target_form": "5695",
+      "target_line": "6a",
+      "target_key": "5695:0:6a",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5695:0:1",
+        "5695:0:5b"
+      ],
+      "source_text": "6a Add lines 1 through 5b . . . . . . . . . . . . . . . . . . . . . . . . . . 6a",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5695--2024.pdf",
+      "source_form": "5695",
+      "source_line": "12",
+      "source_key": "5695:0:12",
+      "target_form": "5695",
+      "target_line": "16",
+      "target_key": "5695:0:16",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "5695:0:16"
+      ],
+      "suggested_target": "5695:0:12",
+      "source_text": "12 Credit carryforward from 2023. Enter the amount, if any, from your 2023 Form 5695, line 16 . . . 12",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5695--2024.pdf",
+      "source_form": "5695",
+      "source_line": "13",
+      "source_key": "5695:0:13",
+      "target_form": "5695",
+      "target_line": "13",
+      "target_key": "5695:0:13",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5695:0:6b",
+        "5695:0:11",
+        "5695:0:12"
+      ],
+      "source_text": "13 Add lines 6b, 11, and 12 . . . . . . . . . . . . . . . . . . . . . . . . . . 13",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5695--2024.pdf",
+      "source_form": "5695",
+      "source_line": "19e",
+      "source_key": "5695:0:19e",
+      "target_form": "5695",
+      "target_line": "19e",
+      "target_key": "5695:0:19e",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5695:0:19b",
+        "5695:0:19d"
+      ],
+      "source_text": "e Add lines 19b and 19d. Do not enter more than $500 . . . . . . . . . . . . . . . . 19e",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5695--2024.pdf",
+      "source_form": "5695",
+      "source_line": "27",
+      "source_key": "5695:0:27",
+      "target_form": "5695",
+      "target_line": "27",
+      "target_key": "5695:0:27",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5695:0:18b",
+        "5695:0:19e",
+        "5695:0:20b",
+        "5695:0:22b",
+        "5695:0:23b",
+        "5695:0:24b",
+        "5695:0:25b",
+        "5695:0:26c"
+      ],
+      "source_text": "27 Add lines 18b, 19e, 20b, 22b, 23b, 24b, 25b, and 26c . . . . . . . . 27",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5695--2024.pdf",
+      "source_form": "5695",
+      "source_line": "29d",
+      "source_key": "5695:0:29d",
+      "target_form": "5695",
+      "target_line": "29d",
+      "target_key": "5695:0:29d",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5695:0:29a",
+        "5695:0:29b",
+        "5695:0:29c"
+      ],
+      "source_text": "d Add lines 29a, 29b, and 29c . . . . . . . . . . . . . . . . . 29d",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f5695--2024.pdf",
+      "source_form": "5695",
+      "source_line": "30",
+      "source_key": "5695:0:30",
+      "target_form": "5695",
+      "target_line": "30",
+      "target_key": "5695:0:30",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "5695:0:28",
+        "5695:0:29e"
+      ],
+      "source_text": "30 Add lines 28 and 29e . . . . . . . . . . . . . . . . . . . . . . . . . . . 30",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f6251--2024.pdf",
+      "source_form": "6251",
+      "source_line": "2",
+      "source_key": "6251:0:2",
+      "target_form": "ScheduleA",
+      "target_line": "7",
+      "target_key": "ScheduleA:0:7",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "ScheduleA:0:7"
+      ],
+      "suggested_target": "6251:0:2",
+      "source_text": "2 a If filing Schedule A (Form 1040), enter the taxes from Schedule A, line 7; otherwise, enter the amount from",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f6251--2024.pdf",
+      "source_form": "6251",
+      "source_line": "4",
+      "source_key": "6251:0:4",
+      "target_form": "6251",
+      "target_line": "4",
+      "target_key": "6251:0:4",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "6251:0:1",
+        "6251:0:2",
+        "6251:0:3"
+      ],
+      "source_text": "4 Alternative minimum taxable income. Combine lines 1 through 3. (If married filing separately and line 4 is",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f6251--2024.pdf",
+      "source_form": "6251",
+      "source_line": "12",
+      "source_key": "6251:0:12",
+      "target_form": "6251",
+      "target_line": "6",
+      "target_key": "6251:0:6",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "6251:0:6"
+      ],
+      "suggested_target": "6251:0:12",
+      "source_text": "12 Enter the amount from Form 6251, line 6. If you are filing Form 2555, enter the amount from line 3 of the",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f6251--2024.pdf",
+      "source_form": "6251",
+      "source_line": "28",
+      "source_key": "6251:0:28",
+      "target_form": "6251",
+      "target_line": "28",
+      "target_key": "6251:0:28",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "6251:0:26",
+        "6251:0:27"
+      ],
+      "source_text": "28 Add line 26 and line 27 . . . . . . . . . . . . . . . . . . . . . . . . . . . 28",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f6251--2024.pdf",
+      "source_form": "6251",
+      "source_line": "32",
+      "source_key": "6251:0:32",
+      "target_form": "6251",
+      "target_line": "32",
+      "target_key": "6251:0:32",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "6251:0:23",
+        "6251:0:30"
+      ],
+      "source_text": "32 Add lines 23 and 30 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f6251--2024.pdf",
+      "source_form": "6251",
+      "source_line": "35",
+      "source_key": "6251:0:35",
+      "target_form": "6251",
+      "target_line": "35",
+      "target_key": "6251:0:35",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "6251:0:17",
+        "6251:0:32",
+        "6251:0:33"
+      ],
+      "source_text": "35 Add lines 17, 32, and 33 . . . . . . . . . . . . . . . . . . . . . . . . . . 35",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f6251--2024.pdf",
+      "source_form": "6251",
+      "source_line": "38",
+      "source_key": "6251:0:38",
+      "target_form": "6251",
+      "target_line": "38",
+      "target_key": "6251:0:38",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "6251:0:18",
+        "6251:0:31",
+        "6251:0:34",
+        "6251:0:37"
+      ],
+      "source_text": "38 Add lines 18, 31, 34, and 37 . . . . . . . . . . . . . . . . . . . . . . . . . 38",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8396--2024.pdf",
+      "source_form": "8396",
+      "source_line": "7",
+      "source_key": "8396:0:7",
+      "target_form": "8396",
+      "target_line": "7",
+      "target_key": "8396:0:7",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8396:0:3",
+        "8396:0:4",
+        "8396:0:5",
+        "8396:0:6"
+      ],
+      "source_text": "7 Add lines 3 through 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . 7",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8396--2024.pdf",
+      "source_form": "8396",
+      "source_line": "10",
+      "source_key": "8396:0:10",
+      "target_form": "8396",
+      "target_line": "10",
+      "target_key": "8396:0:10",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8396:0:3",
+        "8396:0:4"
+      ],
+      "source_text": "10 Add lines 3 and 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8396--2024.pdf",
+      "source_form": "8396",
+      "source_line": "6f",
+      "source_key": "8396:0:6f",
+      "target_form": "5695",
+      "target_line": "32",
+      "target_key": "5695:0:32",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "5695:0:32"
+      ],
+      "suggested_target": "8396:0:6f",
+      "source_text": "6f, 6l, and 6m; and Form 5695, line 32** . . 2.",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8606--2024.pdf",
+      "source_form": "8606",
+      "source_line": "3",
+      "source_key": "8606:0:3",
+      "target_form": "8606",
+      "target_line": "3",
+      "target_key": "8606:0:3",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8606:0:1",
+        "8606:0:2"
+      ],
+      "source_text": "3 Add lines 1 and 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8606--2024.pdf",
+      "source_form": "8606",
+      "source_line": "9",
+      "source_key": "8606:0:9",
+      "target_form": "8606",
+      "target_line": "9",
+      "target_key": "8606:0:9",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8606:0:6",
+        "8606:0:7",
+        "8606:0:8"
+      ],
+      "source_text": "9 Add lines 6, 7, and 8 . . . . . . . . . . . . . . . . . . . 9",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8606--2024.pdf",
+      "source_form": "8606",
+      "source_line": "13",
+      "source_key": "8606:0:13",
+      "target_form": "8606",
+      "target_line": "13",
+      "target_key": "8606:0:13",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8606:0:11",
+        "8606:0:12"
+      ],
+      "source_text": "13 Add lines 11 and 12. This is the nontaxable portion of all your distributions . . . . . . . . . 13",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8606--2024.pdf",
+      "source_form": "8606",
+      "source_line": "15c",
+      "source_key": "8606:0:15c",
+      "target_form": "1040",
+      "target_line": "4b",
+      "target_key": "1040:0:4b",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1040:0:4b"
+      ],
+      "suggested_target": "8606:0:15c",
+      "source_text": "instructions). If more than zero, also include this amount on 2024 Form 1040, 1040-SR, or 1040-NR, line 4b 15c",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8606--2024.pdf",
+      "source_form": "8606",
+      "source_line": "18",
+      "source_key": "8606:0:18",
+      "target_form": "1040",
+      "target_line": "4b",
+      "target_key": "1040:0:4b",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1040:0:4b"
+      ],
+      "suggested_target": "8606:0:18",
+      "source_text": "Form 1040, 1040-SR, or 1040-NR, line 4b . . . . . . . . . . . . . . . . . . . . 18",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8853--2024.pdf",
+      "source_form": "8853",
+      "source_line": "20",
+      "source_key": "8853:0:20",
+      "target_form": "8853",
+      "target_line": "20",
+      "target_key": "8853:0:20",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8853:0:18",
+        "8853:0:19"
+      ],
+      "source_text": "20 Add lines 18 and 19 . . . . . . . . . . . . . . . . . . . . . . . . . . . 20",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8880--2024.pdf",
+      "source_form": "8880",
+      "source_line": "3",
+      "source_key": "8880:0:3",
+      "target_form": "8880",
+      "target_line": "3",
+      "target_key": "8880:0:3",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8880:0:1",
+        "8880:0:2"
+      ],
+      "source_text": "3 Add lines 1 and 2 . . . . . . . . . . . . . . . . . . . . . . 3",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8880--2024.pdf",
+      "source_form": "8880",
+      "source_line": "8",
+      "source_key": "8880:0:8",
+      "target_form": "1040",
+      "target_line": "11",
+      "target_key": "1040:0:11",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1040:0:11"
+      ],
+      "suggested_target": "8880:0:8",
+      "source_text": "8 Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 11* . . . . 8",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8889--2024.pdf",
+      "source_form": "8889",
+      "source_line": "8",
+      "source_key": "8889:0:8",
+      "target_form": "8889",
+      "target_line": "8",
+      "target_key": "8889:0:8",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8889:0:6",
+        "8889:0:7"
+      ],
+      "source_text": "8 Add lines 6 and 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8889--2024.pdf",
+      "source_form": "8889",
+      "source_line": "11",
+      "source_key": "8889:0:11",
+      "target_form": "8889",
+      "target_line": "11",
+      "target_key": "8889:0:11",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8889:0:9",
+        "8889:0:10"
+      ],
+      "source_text": "11 Add lines 9 and 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8889--2024.pdf",
+      "source_form": "8889",
+      "source_line": "20",
+      "source_key": "8889:0:20",
+      "target_form": "8889",
+      "target_line": "20",
+      "target_key": "8889:0:20",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8889:0:18",
+        "8889:0:19"
+      ],
+      "source_text": "20 Total income. Add lines 18 and 19. Include this amount on Schedule 1 (Form 1040), Part I, line 8f . 20",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8959--2024.pdf",
+      "source_form": "8959",
+      "source_line": "2",
+      "source_key": "8959:0:2",
+      "target_form": "4137",
+      "target_line": "6",
+      "target_key": "4137:0:6",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "4137:0:6"
+      ],
+      "suggested_target": "8959:0:2",
+      "source_text": "2 Unreported tips from Form 4137, line 6 . . . . . . . . . . . . . 2",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8959--2024.pdf",
+      "source_form": "8959",
+      "source_line": "3",
+      "source_key": "8959:0:3",
+      "target_form": "8919",
+      "target_line": "6",
+      "target_key": "8919:0:6",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "8919:0:6"
+      ],
+      "suggested_target": "8959:0:3",
+      "source_text": "3 Wages from Form 8919, line 6 . . . . . . . . . . . . . . . . 3",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8959--2024.pdf",
+      "source_form": "8959",
+      "source_line": "4",
+      "source_key": "8959:0:4",
+      "target_form": "8959",
+      "target_line": "4",
+      "target_key": "8959:0:4",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8959:0:1",
+        "8959:0:2",
+        "8959:0:3"
+      ],
+      "source_text": "4 Add lines 1 through 3 . . . . . . . . . . . . . . . . . . . 4",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8959--2024.pdf",
+      "source_form": "8959",
+      "source_line": "18",
+      "source_key": "8959:0:18",
+      "target_form": "8959",
+      "target_line": "18",
+      "target_key": "8959:0:18",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8959:0:7",
+        "8959:0:13",
+        "8959:0:17"
+      ],
+      "source_text": "18 Add lines 7, 13, and 17. Also include this amount on Schedule 2 (Form 1040), line 11 (Form 1040-SS",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8960--2024.pdf",
+      "source_form": "8960",
+      "source_line": "4c",
+      "source_key": "8960:0:4c",
+      "target_form": "8960",
+      "target_line": "4c",
+      "target_key": "8960:0:4c",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8960:0:4a",
+        "8960:0:4b"
+      ],
+      "source_text": "c Combine lines 4a and 4b . . . . . . . . . . . . . . . . . . . . . . . . . . 4c",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8960--2024.pdf",
+      "source_form": "8960",
+      "source_line": "5d",
+      "source_key": "8960:0:5d",
+      "target_form": "8960",
+      "target_line": "5d",
+      "target_key": "8960:0:5d",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8960:0:5a",
+        "8960:0:5b",
+        "8960:0:5c"
+      ],
+      "source_text": "d Combine lines 5a through 5c . . . . . . . . . . . . . . . . . . . . . . . . 5d",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8960--2024.pdf",
+      "source_form": "8960",
+      "source_line": "8",
+      "source_key": "8960:0:8",
+      "target_form": "8960",
+      "target_line": "8",
+      "target_key": "8960:0:8",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8960:0:1",
+        "8960:0:2",
+        "8960:0:3",
+        "8960:0:4c",
+        "8960:0:5d",
+        "8960:0:6",
+        "8960:0:7"
+      ],
+      "source_text": "8 Total investment income. Combine lines 1, 2, 3, 4c, 5d, 6, and 7 . . . . . . . . . . . . . 8",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8960--2024.pdf",
+      "source_form": "8960",
+      "source_line": "9d",
+      "source_key": "8960:0:9d",
+      "target_form": "8960",
+      "target_line": "9d",
+      "target_key": "8960:0:9d",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8960:0:9a",
+        "8960:0:9b",
+        "8960:0:9c"
+      ],
+      "source_text": "d Add lines 9a, 9b, and 9c . . . . . . . . . . . . . . . . . . . . . . . . . . 9d",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8960--2024.pdf",
+      "source_form": "8960",
+      "source_line": "11",
+      "source_key": "8960:0:11",
+      "target_form": "8960",
+      "target_line": "11",
+      "target_key": "8960:0:11",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8960:0:9d",
+        "8960:0:10"
+      ],
+      "source_text": "11 Total deductions and modifications. Add lines 9d and 10 . . . . . . . . . . . . . . . 11",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8962--2024.pdf",
+      "source_form": "8962",
+      "source_line": "24",
+      "source_key": "8962:0:24",
+      "target_form": "8962",
+      "target_line": "24",
+      "target_key": "8962:0:24",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8962:0:12"
+      ],
+      "source_text": "24 Total PTC. Enter the amount from line 11(e) or add lines 12(e) through 23(e) and enter the total here . . . . . 24",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8962--2024.pdf",
+      "source_form": "8962",
+      "source_line": "30",
+      "source_key": "8962:0:30",
+      "target_form": "1095-A",
+      "target_line": "2",
+      "target_key": "1095-A:0:2",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1095-A:0:2"
+      ],
+      "suggested_target": "8962:0:30",
+      "source_text": "30 (a) Policy Number (Form 1095-A, line 2) (b) SSN of other taxpayer (c) Allocation start month (d) Allocation stop month",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8962--2024.pdf",
+      "source_form": "8962",
+      "source_line": "31",
+      "source_key": "8962:0:31",
+      "target_form": "1095-A",
+      "target_line": "2",
+      "target_key": "1095-A:0:2",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1095-A:0:2"
+      ],
+      "suggested_target": "8962:0:31",
+      "source_text": "31 (a) Policy Number (Form 1095-A, line 2) (b) SSN of other taxpayer (c) Allocation start month (d) Allocation stop month",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8962--2024.pdf",
+      "source_form": "8962",
+      "source_line": "32",
+      "source_key": "8962:0:32",
+      "target_form": "1095-A",
+      "target_line": "2",
+      "target_key": "1095-A:0:2",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1095-A:0:2"
+      ],
+      "suggested_target": "8962:0:32",
+      "source_text": "32 (a) Policy Number (Form 1095-A, line 2) (b) SSN of other taxpayer (c) Allocation start month (d) Allocation stop month",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8962--2024.pdf",
+      "source_form": "8962",
+      "source_line": "33",
+      "source_key": "8962:0:33",
+      "target_form": "1095-A",
+      "target_line": "2",
+      "target_key": "1095-A:0:2",
+      "suggested_rule_type": "EQUALS",
+      "suggested_inputs": [
+        "1095-A:0:2"
+      ],
+      "suggested_target": "8962:0:33",
+      "source_text": "33 (a) Policy Number (Form 1095-A, line 2) (b) SSN of other taxpayer (c) Allocation start month (d) Allocation stop month",
+      "note": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995--2024.pdf",
+      "source_form": "8995",
+      "source_line": "4",
+      "source_key": "8995:0:4",
+      "target_form": "8995",
+      "target_line": "4",
+      "target_key": "8995:0:4",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995:0:2",
+        "8995:0:3"
+      ],
+      "source_text": "4 Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0- 4",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995--2024.pdf",
+      "source_form": "8995",
+      "source_line": "8",
+      "source_key": "8995:0:8",
+      "target_form": "8995",
+      "target_line": "8",
+      "target_key": "8995:0:8",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995:0:6",
+        "8995:0:7"
+      ],
+      "source_text": "8 Total qualified REIT dividends and PTP income. Combine lines 6 and 7. If zero",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995--2024.pdf",
+      "source_form": "8995",
+      "source_line": "10",
+      "source_key": "8995:0:10",
+      "target_form": "8995",
+      "target_line": "10",
+      "target_key": "8995:0:10",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995:0:5",
+        "8995:0:9"
+      ],
+      "source_text": "10 Qualified business income deduction before the income limitation. Add lines 5 and 9 . . . . . . 10",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995--2024.pdf",
+      "source_form": "8995",
+      "source_line": "16",
+      "source_key": "8995:0:16",
+      "target_form": "8995",
+      "target_line": "16",
+      "target_key": "8995:0:16",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995:0:2",
+        "8995:0:3"
+      ],
+      "source_text": "16 Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0- . . 16 ( )",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995--2024.pdf",
+      "source_form": "8995",
+      "source_line": "17",
+      "source_key": "8995:0:17",
+      "target_form": "8995",
+      "target_line": "17",
+      "target_key": "8995:0:17",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995:0:6",
+        "8995:0:7"
+      ],
+      "source_text": "17 Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 6 and 7. If greater than",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995a--2024.pdf",
+      "source_form": "8995A",
+      "source_line": "9",
+      "source_key": "8995A:0:9",
+      "target_form": "8995A",
+      "target_line": "9",
+      "target_key": "8995A:0:9",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995A:0:6",
+        "8995A:0:8"
+      ],
+      "source_text": "9 Add lines 6 and 8 . . . . . . . . . . . . . . . . 9",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995a--2024.pdf",
+      "source_form": "8995A",
+      "source_line": "30",
+      "source_key": "8995A:0:30",
+      "target_form": "8995A",
+      "target_line": "30",
+      "target_key": "8995A:0:30",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995A:0:28",
+        "8995A:0:29"
+      ],
+      "source_text": "30 Total qualified REIT dividends and PTP income. Combine lines 28 and 29. If",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995a--2024.pdf",
+      "source_form": "8995A",
+      "source_line": "32",
+      "source_key": "8995A:0:32",
+      "target_form": "8995A",
+      "target_line": "32",
+      "target_key": "8995A:0:32",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995A:0:27",
+        "8995A:0:31"
+      ],
+      "source_text": "32 Qualified business income deduction before the income limitation. Add lines 27 and 31 . . . . . 32",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995a--2024.pdf",
+      "source_form": "8995A",
+      "source_line": "39",
+      "source_key": "8995A:0:39",
+      "target_form": "8995A",
+      "target_line": "39",
+      "target_key": "8995A:0:39",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995A:0:37",
+        "8995A:0:38"
+      ],
+      "source_text": "39 Total qualified business income deduction. Add lines 37 and 38 . . . . . . . . . . . . . 39",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    },
+    {
+      "source_pdf": "reference/irs/2024/f8995a--2024.pdf",
+      "source_form": "8995A",
+      "source_line": "40",
+      "source_key": "8995A:0:40",
+      "target_form": "8995A",
+      "target_line": "40",
+      "target_key": "8995A:0:40",
+      "suggested_rule_type": "SUM",
+      "suggested_inputs": [
+        "8995A:0:28",
+        "8995A:0:29"
+      ],
+      "source_text": "40 Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 28 and 29. If zero or",
+      "note": "Arithmetic rule inferred from Add/Combine phrasing.",
+      "already_in_current_graph": false
+    }
+  ]
+}
