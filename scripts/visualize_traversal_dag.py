@@ -1,4 +1,5 @@
 import json
+import argparse
 from collections import defaultdict
 from pathlib import Path
 
@@ -11,10 +12,33 @@ def _compute_layers(graph: dict[str, list[str]], order: list[str]) -> dict[str, 
     return layer
 
 
+def _form_from_key(key: str | None) -> str:
+    if not key or ":" not in key:
+        return "UNKNOWN"
+    return key.split(":", 1)[0]
+
+
+def _form_origin(rule: dict) -> str:
+    # Default to target form. For explicit cross-form mapping rules, color by
+    # upstream source form so external dependencies stand out in the DAG.
+    target_form = _form_from_key(rule.get("target"))
+    inputs = rule.get("inputs", [])
+    if rule.get("relationship_scope") == "cross_form" and inputs:
+        upstream_form = _form_from_key(inputs[0])
+        if upstream_form != "UNKNOWN":
+            return upstream_form
+    return target_form
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Render interactive HTML visualization for traversal DAG JSON.")
+    parser.add_argument("--traversal", help="Path to traversal graph JSON.")
+    parser.add_argument("--output", help="Path to output HTML.")
+    args = parser.parse_args()
+
     root = Path(__file__).resolve().parents[1]
-    traversal_path = root / "sample_1040_2024_traversal_graph.json"
-    html_out = root / "visualizations" / "1040_traversal_dag.html"
+    traversal_path = Path(args.traversal) if args.traversal else root / "sample_1040_2024_traversal_graph.json"
+    html_out = Path(args.output) if args.output else root / "visualizations" / "1040_traversal_dag.html"
     html_out.parent.mkdir(parents=True, exist_ok=True)
 
     data = json.loads(traversal_path.read_text(encoding="utf-8"))
@@ -33,12 +57,18 @@ def main() -> None:
     for layer_idx in sorted(by_layer):
         row = by_layer[layer_idx]
         for i, rid in enumerate(row):
+            rule = rules[rid]
+            inputs = [str(v) for v in rule.get("inputs", [])]
+            form_origin = _form_origin(rules[rid])
             nodes.append(
                 {
                     "id": rid,
                     "x": 60 + layer_idx * x_gap,
                     "y": 60 + i * y_gap,
-                    "type": rules[rid].get("type", "UNKNOWN"),
+                    "type": rule.get("type", "UNKNOWN"),
+                    "form_origin": form_origin,
+                    "inputs": inputs,
+                    "target": str(rule.get("target", "")),
                 }
             )
 
@@ -54,7 +84,7 @@ def main() -> None:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>1040 Traversal DAG</title>
+  <title>Traversal DAG</title>
   <style>
     body {{
       margin: 0;
@@ -96,28 +126,50 @@ def main() -> None:
     </svg>
   </div>
   <div id="right">
-    <h3 style="margin-top:4px;">1040 Traversal DAG</h3>
+    <h3 style="margin-top:4px;">Traversal DAG</h3>
     <div style="font-size:12px; color:#9fb1ee; margin-bottom:10px;">
-      Built from `sample_1040_2024_traversal_graph.json`.<br/>
+      Built from `{traversal_path.name}`.<br/>
+      Column = dependency layer from Kahn-style traversal order.<br/>
       Click an edge to highlight it.
     </div>
+    <div id="legend" style="font-size:12px; color:#b6c6ff; margin-bottom:10px;"></div>
     <div id="edgeList"></div>
   </div>
   <script>
     const data = {json.dumps(payload)};
     const byId = new Map(data.nodes.map(n => [n.id, n]));
-    const nodeColors = {{
-      SUM: "#2f6fed",
-      DIFFERENCE: "#d87b1f",
-      EQUALS: "#1f9d6e",
-      MAX: "#a75aff",
-      ANY_OF: "#c24aa2",
-      DEFAULT: "#3d4e77"
+    const formPalette = {{
+      "1040": "#2f6fed",
+      "W2": "#1f9d6e",
+      "Schedule1": "#d87b1f",
+      "Schedule2": "#a75aff",
+      "Schedule3": "#2fb8a8",
+      "Schedule8812": "#e06f8b",
+      "8863": "#c24aa2",
+      "8995": "#8a7a2f",
+      "8995-A": "#6f8f2a",
+      "8839": "#2a8f6f",
+      "8919": "#8f5a2a",
+      "2441": "#2a6f8f",
+      "1099": "#7a4ae0",
+      "UNKNOWN": "#3d4e77",
+      "DEFAULT": "#3d4e77"
     }};
 
     const edgeLayer = document.getElementById("edges");
     const nodeLayer = document.getElementById("nodes");
     const edgeList = document.getElementById("edgeList");
+    const legend = document.getElementById("legend");
+
+    function drawLegend() {{
+      const forms = [...new Set(data.nodes.map(n => n.form_origin))].sort();
+      legend.innerHTML = forms.map(f => {{
+        const color = formPalette[f] || formPalette.DEFAULT;
+        return `<span style="display:inline-flex; align-items:center; margin-right:10px; margin-bottom:6px;">
+          <span style="display:inline-block; width:10px; height:10px; background:${{color}}; border-radius:2px; margin-right:5px;"></span>${{f}}
+        </span>`;
+      }}).join("");
+    }}
 
     function drawNode(node) {{
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -127,8 +179,13 @@ def main() -> None:
       rect.setAttribute("width", 250);
       rect.setAttribute("height", 52);
       rect.setAttribute("rx", 8);
-      rect.setAttribute("fill", nodeColors[node.type] || nodeColors.DEFAULT);
+      rect.setAttribute("fill", formPalette[node.form_origin] || formPalette.DEFAULT);
       rect.setAttribute("stroke", "#ffffff33");
+
+      const tip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      const inputsText = node.inputs.length ? node.inputs.join(", ") : "(none)";
+      tip.textContent = `Rule: ${{node.id}}\nType: ${{node.type}}\nTarget: ${{node.target || "(none)"}}\nInputs: ${{inputsText}}`;
+      rect.appendChild(tip);
 
       const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
       t1.setAttribute("x", node.x + 10);
@@ -140,7 +197,7 @@ def main() -> None:
       t2.setAttribute("x", node.x + 10);
       t2.setAttribute("y", node.y + 39);
       t2.setAttribute("class", "label");
-      t2.textContent = node.type;
+      t2.textContent = `${{node.form_origin}} | ${{node.type}}`;
 
       g.appendChild(rect);
       g.appendChild(t1);
@@ -187,6 +244,7 @@ def main() -> None:
 
     data.nodes.forEach(drawNode);
     data.edges.forEach(drawEdge);
+    drawLegend();
   </script>
 </body>
 </html>

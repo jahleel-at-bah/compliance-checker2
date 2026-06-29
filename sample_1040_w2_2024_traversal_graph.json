@@ -1,0 +1,2692 @@
+{
+  "metadata": {
+    "source_form_pdf": "https://www.irs.gov/pub/irs-prior/f1040--2024.pdf",
+    "downloaded_pdf_path": "reference/irs/2024/f1040--2024.pdf",
+    "tax_year": 2024,
+    "form": "1040",
+    "notes": "Auto-generated deterministically from explicit Form 1040 (2024) text patterns (from Form/Schedule line references, Add lines, Subtract line). Extended with explicit W-2 form model for reproducible 1040+W2 traversal.",
+    "generator": "scripts/generate_1040_relationship_graph.py",
+    "variant": "1040_plus_w2_2024",
+    "source_form_pdfs": [
+      "https://www.irs.gov/pub/irs-prior/f1040--2024.pdf",
+      "https://www.irs.gov/pub/irs-prior/fw2--2024.pdf"
+    ],
+    "w2_pdf_path": "reference/irs/2024/fw2--2024.pdf",
+    "wildcard_semantics": {
+      "*": "Aggregate across all instances of the form in a single return. Example: `W2:*:box1` means sum box1 over every W-2 submitted with that return."
+    },
+    "merged_review_file": "review/additional_schedule_connections_2024_review.json",
+    "last_merge_note": "Merged approved schedule candidate connections (arithmetic + directional rules)",
+    "derived_from": "sample_1040_w2_2024_relationship_graph.json",
+    "purpose": "Traversal-ready rule graph for validation and root-cause analysis."
+  },
+  "rules": [
+    {
+      "rule_id": "1040_10_matches_schedule1_26",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule1:0:26"
+      ],
+      "target": "1040:0:10",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_11_difference",
+      "type": "DIFFERENCE",
+      "inputs": [
+        "1040:0:9",
+        "1040:0:10"
+      ],
+      "target": "1040:0:11",
+      "tolerance": 1,
+      "formula": "input_0 - input_1"
+    },
+    {
+      "rule_id": "1040_13_from_8995_or_8995a",
+      "type": "ANY_OF",
+      "alternatives": [
+        {
+          "form": "8995",
+          "line_hint": "line_for_1040_13"
+        },
+        {
+          "form": "8995-A",
+          "line_hint": "line_for_1040_13"
+        }
+      ],
+      "inputs": [
+        "8995:0:line_for_1040_13",
+        "8995-A:0:line_for_1040_13"
+      ],
+      "target": "1040:0:13",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "required_if": "Form8995Present OR Form8995APresent",
+      "notes": "Line 13 can come from Form 8995 or Form 8995-A depending on filer profile."
+    },
+    {
+      "rule_id": "1040_14_sum_subfields",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:12e",
+        "1040:0:13a",
+        "1040:0:13b"
+      ],
+      "target": "1040:0:14",
+      "tolerance": 1,
+      "required_if": "Line12ePresent OR Line13aPresent OR Line13bPresent",
+      "notes": "Subfield-aware version for XML/XSD datasets exposing 12e/13a/13b."
+    },
+    {
+      "rule_id": "1040_15_difference",
+      "type": "MAX",
+      "inputs": [
+        "1040:0:11",
+        "1040:0:14"
+      ],
+      "target": "1040:0:15",
+      "tolerance": 1,
+      "formula": "max(input_0 - input_1, 0)"
+    },
+    {
+      "rule_id": "1040_17_matches_schedule2_3",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule2:0:3"
+      ],
+      "target": "1040:0:17",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_18_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:16",
+        "1040:0:17"
+      ],
+      "target": "1040:0:18",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "1040_19_from_schedule8812",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule8812:0:line_for_1040_19"
+      ],
+      "target": "1040:0:19",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "line_resolution_required": true,
+      "notes": "Schedule 8812 line mapping is required from schedule-specific definitions."
+    },
+    {
+      "rule_id": "1040_1a_sum_w2_box1",
+      "type": "SUM",
+      "inputs": [
+        "W2:*:box1"
+      ],
+      "target": "1040:0:1a",
+      "tolerance": 1,
+      "relationship_scope": "cross_form",
+      "aggregation_scope": "all_instances"
+    },
+    {
+      "rule_id": "1040_1e_matches_2441_26",
+      "type": "EQUALS",
+      "inputs": [
+        "2441:0:26"
+      ],
+      "target": "1040:0:1e",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_1f_matches_8839_29",
+      "type": "EQUALS",
+      "inputs": [
+        "8839:0:29"
+      ],
+      "target": "1040:0:1f",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_1g_matches_8919_6",
+      "type": "EQUALS",
+      "inputs": [
+        "8919:0:6"
+      ],
+      "target": "1040:0:1g",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_1z_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:1a",
+        "1040:0:1b",
+        "1040:0:1c",
+        "1040:0:1d",
+        "1040:0:1e",
+        "1040:0:1f",
+        "1040:0:1g",
+        "1040:0:1h"
+      ],
+      "target": "1040:0:1z",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "1040_20_matches_schedule3_8",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule3:0:8"
+      ],
+      "target": "1040:0:20",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_21_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:19",
+        "1040:0:20"
+      ],
+      "target": "1040:0:21",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "1040_22_difference",
+      "type": "MAX",
+      "inputs": [
+        "1040:0:18",
+        "1040:0:21"
+      ],
+      "target": "1040:0:22",
+      "tolerance": 1,
+      "formula": "max(input_0 - input_1, 0)",
+      "notes": "Two-step operation: subtraction with non-negative floor."
+    },
+    {
+      "rule_id": "1040_23_matches_schedule2_21",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule2:0:21"
+      ],
+      "target": "1040:0:23",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_24_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:22",
+        "1040:0:23"
+      ],
+      "target": "1040:0:24",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "1040_25a_sum_w2_withholding",
+      "type": "SUM",
+      "inputs": [
+        "W2:*:box2"
+      ],
+      "target": "1040:0:25a",
+      "tolerance": 1,
+      "relationship_scope": "cross_form",
+      "aggregation_scope": "all_instances",
+      "notes": "Federal income tax withheld from Form W-2 box 2."
+    },
+    {
+      "rule_id": "1040_25b_sum_1099_withholding",
+      "type": "SUM",
+      "inputs": [
+        "1099:*:federal_income_tax_withheld"
+      ],
+      "target": "1040:0:25b",
+      "tolerance": 1,
+      "relationship_scope": "cross_form",
+      "aggregation_scope": "all_instances",
+      "notes": "Withholding aggregated across applicable 1099 series forms."
+    },
+    {
+      "rule_id": "1040_25d_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:25a",
+        "1040:0:25b",
+        "1040:0:25c"
+      ],
+      "target": "1040:0:25d",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "1040_28_from_schedule8812",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule8812:0:line_for_1040_28"
+      ],
+      "target": "1040:0:28",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "line_resolution_required": true,
+      "notes": "Schedule 8812 line mapping is required from schedule-specific definitions."
+    },
+    {
+      "rule_id": "1040_29_matches_8863_8",
+      "type": "EQUALS",
+      "inputs": [
+        "8863:0:8"
+      ],
+      "target": "1040:0:29",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_31_matches_schedule3_15",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule3:0:15"
+      ],
+      "target": "1040:0:31",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_32_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:27",
+        "1040:0:28",
+        "1040:0:29",
+        "1040:0:31"
+      ],
+      "target": "1040:0:32",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "1040_33_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:25d",
+        "1040:0:26",
+        "1040:0:32"
+      ],
+      "target": "1040:0:33",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "1040_34_difference",
+      "type": "DIFFERENCE",
+      "inputs": [
+        "1040:0:33",
+        "1040:0:24"
+      ],
+      "target": "1040:0:34",
+      "tolerance": 1,
+      "formula": "input_0 - input_1"
+    },
+    {
+      "rule_id": "1040_37_difference",
+      "type": "DIFFERENCE",
+      "inputs": [
+        "1040:0:24",
+        "1040:0:33"
+      ],
+      "target": "1040:0:37",
+      "tolerance": 1,
+      "formula": "input_0 - input_1"
+    },
+    {
+      "rule_id": "1040_8_matches_schedule1_10",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule1:0:10"
+      ],
+      "target": "1040:0:8",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    {
+      "rule_id": "1040_9_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:1z",
+        "1040:0:2b",
+        "1040:0:3b",
+        "1040:0:4b",
+        "1040:0:5b",
+        "1040:0:6b",
+        "1040:0:7",
+        "1040:0:8"
+      ],
+      "target": "1040:0:9",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "1040_sr_18_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040-SR:0:13c",
+        "1040-SR:0:17"
+      ],
+      "target": "1040-SR:0:18",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule1_10_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule1:0:1",
+        "Schedule1:0:2",
+        "Schedule1:0:3",
+        "Schedule1:0:4",
+        "Schedule1:0:5",
+        "Schedule1:0:6",
+        "Schedule1:0:7",
+        "Schedule1:0:9"
+      ],
+      "target": "Schedule1:0:10",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule1_25_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule1:0:24a",
+        "Schedule1:0:24b",
+        "Schedule1:0:24c",
+        "Schedule1:0:24d",
+        "Schedule1:0:24e",
+        "Schedule1:0:24f",
+        "Schedule1:0:24g",
+        "Schedule1:0:24h",
+        "Schedule1:0:24i",
+        "Schedule1:0:24j",
+        "Schedule1:0:24k",
+        "Schedule1:0:24l",
+        "Schedule1:0:24m",
+        "Schedule1:0:24n",
+        "Schedule1:0:24o",
+        "Schedule1:0:24p",
+        "Schedule1:0:24q",
+        "Schedule1:0:24r",
+        "Schedule1:0:24s",
+        "Schedule1:0:24t",
+        "Schedule1:0:24u",
+        "Schedule1:0:24v",
+        "Schedule1:0:24w",
+        "Schedule1:0:24x",
+        "Schedule1:0:24y",
+        "Schedule1:0:24z"
+      ],
+      "target": "Schedule1:0:25",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule1_26_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule1:0:11",
+        "Schedule1:0:12",
+        "Schedule1:0:13",
+        "Schedule1:0:14",
+        "Schedule1:0:15",
+        "Schedule1:0:16",
+        "Schedule1:0:17",
+        "Schedule1:0:18",
+        "Schedule1:0:19",
+        "Schedule1:0:20",
+        "Schedule1:0:21",
+        "Schedule1:0:22",
+        "Schedule1:0:23",
+        "Schedule1:0:25"
+      ],
+      "target": "Schedule1:0:26",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule1_9_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule1:0:8a",
+        "Schedule1:0:8b",
+        "Schedule1:0:8c",
+        "Schedule1:0:8d",
+        "Schedule1:0:8e",
+        "Schedule1:0:8f",
+        "Schedule1:0:8g",
+        "Schedule1:0:8h",
+        "Schedule1:0:8i",
+        "Schedule1:0:8j",
+        "Schedule1:0:8k",
+        "Schedule1:0:8l",
+        "Schedule1:0:8m",
+        "Schedule1:0:8n",
+        "Schedule1:0:8o",
+        "Schedule1:0:8p",
+        "Schedule1:0:8q",
+        "Schedule1:0:8r",
+        "Schedule1:0:8s",
+        "Schedule1:0:8t",
+        "Schedule1:0:8u",
+        "Schedule1:0:8v",
+        "Schedule1:0:8w",
+        "Schedule1:0:8x",
+        "Schedule1:0:8y",
+        "Schedule1:0:8z"
+      ],
+      "target": "Schedule1:0:9",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule2_17q_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "8621:0:24"
+      ],
+      "target": "Schedule2:0:17q",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedule2_18_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:17a",
+        "Schedule2:0:17b",
+        "Schedule2:0:17c",
+        "Schedule2:0:17d",
+        "Schedule2:0:17e",
+        "Schedule2:0:17f",
+        "Schedule2:0:17g",
+        "Schedule2:0:17h",
+        "Schedule2:0:17i",
+        "Schedule2:0:17j",
+        "Schedule2:0:17k",
+        "Schedule2:0:17l",
+        "Schedule2:0:17m",
+        "Schedule2:0:17n",
+        "Schedule2:0:17o",
+        "Schedule2:0:17p",
+        "Schedule2:0:17q",
+        "Schedule2:0:17r",
+        "Schedule2:0:17s",
+        "Schedule2:0:17t",
+        "Schedule2:0:17u",
+        "Schedule2:0:17v",
+        "Schedule2:0:17w",
+        "Schedule2:0:17x",
+        "Schedule2:0:17y",
+        "Schedule2:0:17z"
+      ],
+      "target": "Schedule2:0:18",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule2_19_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "4255:0:1d"
+      ],
+      "target": "Schedule2:0:19",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedule2_1d_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "4255:0:2a"
+      ],
+      "target": "Schedule2:0:1d",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedule2_1z_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:1a",
+        "Schedule2:0:1b",
+        "Schedule2:0:1c",
+        "Schedule2:0:1d",
+        "Schedule2:0:1e",
+        "Schedule2:0:1f",
+        "Schedule2:0:1g",
+        "Schedule2:0:1h",
+        "Schedule2:0:1i",
+        "Schedule2:0:1j",
+        "Schedule2:0:1k",
+        "Schedule2:0:1l",
+        "Schedule2:0:1m",
+        "Schedule2:0:1n",
+        "Schedule2:0:1o",
+        "Schedule2:0:1p",
+        "Schedule2:0:1q",
+        "Schedule2:0:1r",
+        "Schedule2:0:1s",
+        "Schedule2:0:1t",
+        "Schedule2:0:1u",
+        "Schedule2:0:1v",
+        "Schedule2:0:1w",
+        "Schedule2:0:1x",
+        "Schedule2:0:1y"
+      ],
+      "target": "Schedule2:0:1z",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule2_21_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:4",
+        "Schedule2:0:7",
+        "Schedule2:0:8",
+        "Schedule2:0:9",
+        "Schedule2:0:10",
+        "Schedule2:0:11",
+        "Schedule2:0:12",
+        "Schedule2:0:13",
+        "Schedule2:0:14",
+        "Schedule2:0:15",
+        "Schedule2:0:16",
+        "Schedule2:0:18",
+        "Schedule2:0:19"
+      ],
+      "target": "Schedule2:0:21",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule2_3_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:1z",
+        "Schedule2:0:2"
+      ],
+      "target": "Schedule2:0:3",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule2_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:5",
+        "Schedule2:0:6"
+      ],
+      "target": "Schedule2:0:7",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule3_14_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule3:0:13a",
+        "Schedule3:0:13b",
+        "Schedule3:0:13c",
+        "Schedule3:0:13d",
+        "Schedule3:0:13e",
+        "Schedule3:0:13f",
+        "Schedule3:0:13g",
+        "Schedule3:0:13h",
+        "Schedule3:0:13i",
+        "Schedule3:0:13j",
+        "Schedule3:0:13k",
+        "Schedule3:0:13l",
+        "Schedule3:0:13m",
+        "Schedule3:0:13n",
+        "Schedule3:0:13o",
+        "Schedule3:0:13p",
+        "Schedule3:0:13q",
+        "Schedule3:0:13r",
+        "Schedule3:0:13s",
+        "Schedule3:0:13t",
+        "Schedule3:0:13u",
+        "Schedule3:0:13v",
+        "Schedule3:0:13w",
+        "Schedule3:0:13x",
+        "Schedule3:0:13y",
+        "Schedule3:0:13z"
+      ],
+      "target": "Schedule3:0:14",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule3_15_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule3:0:9",
+        "Schedule3:0:10",
+        "Schedule3:0:11",
+        "Schedule3:0:12",
+        "Schedule3:0:14"
+      ],
+      "target": "Schedule3:0:15",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule3_2_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "2441:0:11"
+      ],
+      "target": "Schedule3:0:2",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedule3_3_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "8863:0:19"
+      ],
+      "target": "Schedule3:0:3",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedule3_5a_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "5695:0:15"
+      ],
+      "target": "Schedule3:0:5a",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedule3_5b_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "5695:0:32"
+      ],
+      "target": "Schedule3:0:5b",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedule3_6l_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "8978:0:14"
+      ],
+      "target": "Schedule3:0:6l",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedule3_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule3:0:6a",
+        "Schedule3:0:6b",
+        "Schedule3:0:6c",
+        "Schedule3:0:6d",
+        "Schedule3:0:6e",
+        "Schedule3:0:6f",
+        "Schedule3:0:6g",
+        "Schedule3:0:6h",
+        "Schedule3:0:6i",
+        "Schedule3:0:6j",
+        "Schedule3:0:6k",
+        "Schedule3:0:6l",
+        "Schedule3:0:6m",
+        "Schedule3:0:6n",
+        "Schedule3:0:6o",
+        "Schedule3:0:6p",
+        "Schedule3:0:6q",
+        "Schedule3:0:6r",
+        "Schedule3:0:6s",
+        "Schedule3:0:6t",
+        "Schedule3:0:6u",
+        "Schedule3:0:6v",
+        "Schedule3:0:6w",
+        "Schedule3:0:6x",
+        "Schedule3:0:6y",
+        "Schedule3:0:6z"
+      ],
+      "target": "Schedule3:0:7",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedule3_8_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule3:0:1",
+        "Schedule3:0:2",
+        "Schedule3:0:3",
+        "Schedule3:0:4",
+        "Schedule3:0:5a",
+        "Schedule3:0:5b",
+        "Schedule3:0:7"
+      ],
+      "target": "Schedule3:0:8",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulea_10_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:8e",
+        "ScheduleA:0:9"
+      ],
+      "target": "ScheduleA:0:10",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulea_14_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:11",
+        "ScheduleA:0:12",
+        "ScheduleA:0:13"
+      ],
+      "target": "ScheduleA:0:14",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulea_5d_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:5a",
+        "ScheduleA:0:5b",
+        "ScheduleA:0:5c"
+      ],
+      "target": "ScheduleA:0:5d",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulea_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:5e",
+        "ScheduleA:0:6"
+      ],
+      "target": "ScheduleA:0:7",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulea_8e_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:8a",
+        "ScheduleA:0:8b",
+        "ScheduleA:0:8c"
+      ],
+      "target": "ScheduleA:0:8e",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulec_28_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleC:0:8",
+        "ScheduleC:0:27b"
+      ],
+      "target": "ScheduleC:0:28",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulec_40_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleC:0:35",
+        "ScheduleC:0:36",
+        "ScheduleC:0:37",
+        "ScheduleC:0:38",
+        "ScheduleC:0:39"
+      ],
+      "target": "ScheduleC:0:40",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulec_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleC:0:5",
+        "ScheduleC:0:6"
+      ],
+      "target": "ScheduleC:0:7",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "scheduled_15_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleD:0:8a",
+        "ScheduleD:0:8b",
+        "ScheduleD:0:8c",
+        "ScheduleD:0:8d",
+        "ScheduleD:0:8e",
+        "ScheduleD:0:8f",
+        "ScheduleD:0:8g",
+        "ScheduleD:0:8h",
+        "ScheduleD:0:8i",
+        "ScheduleD:0:8j",
+        "ScheduleD:0:8k",
+        "ScheduleD:0:8l",
+        "ScheduleD:0:8m",
+        "ScheduleD:0:8n",
+        "ScheduleD:0:8o",
+        "ScheduleD:0:8p",
+        "ScheduleD:0:8q",
+        "ScheduleD:0:8r",
+        "ScheduleD:0:8s",
+        "ScheduleD:0:8t",
+        "ScheduleD:0:8u",
+        "ScheduleD:0:8v",
+        "ScheduleD:0:8w",
+        "ScheduleD:0:8x",
+        "ScheduleD:0:8y",
+        "ScheduleD:0:8z",
+        "ScheduleD:0:9",
+        "ScheduleD:0:10",
+        "ScheduleD:0:11",
+        "ScheduleD:0:12",
+        "ScheduleD:0:13",
+        "ScheduleD:0:14"
+      ],
+      "target": "ScheduleD:0:15",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "scheduled_16_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleD:0:7",
+        "ScheduleD:0:15"
+      ],
+      "target": "ScheduleD:0:16",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "scheduled_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleD:0:1a",
+        "ScheduleD:0:1b",
+        "ScheduleD:0:1c",
+        "ScheduleD:0:1d",
+        "ScheduleD:0:1e",
+        "ScheduleD:0:1f",
+        "ScheduleD:0:1g",
+        "ScheduleD:0:1h",
+        "ScheduleD:0:1i",
+        "ScheduleD:0:1j",
+        "ScheduleD:0:1k",
+        "ScheduleD:0:1l",
+        "ScheduleD:0:1m",
+        "ScheduleD:0:1n",
+        "ScheduleD:0:1o",
+        "ScheduleD:0:1p",
+        "ScheduleD:0:1q",
+        "ScheduleD:0:1r",
+        "ScheduleD:0:1s",
+        "ScheduleD:0:1t",
+        "ScheduleD:0:1u",
+        "ScheduleD:0:1v",
+        "ScheduleD:0:1w",
+        "ScheduleD:0:1x",
+        "ScheduleD:0:1y",
+        "ScheduleD:0:1z",
+        "ScheduleD:0:2",
+        "ScheduleD:0:3",
+        "ScheduleD:0:4",
+        "ScheduleD:0:5",
+        "ScheduleD:0:6"
+      ],
+      "target": "ScheduleD:0:7",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulee_20_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleE:0:5",
+        "ScheduleE:0:6",
+        "ScheduleE:0:7",
+        "ScheduleE:0:8",
+        "ScheduleE:0:9",
+        "ScheduleE:0:10",
+        "ScheduleE:0:11",
+        "ScheduleE:0:12",
+        "ScheduleE:0:13",
+        "ScheduleE:0:14",
+        "ScheduleE:0:15",
+        "ScheduleE:0:16",
+        "ScheduleE:0:17",
+        "ScheduleE:0:18",
+        "ScheduleE:0:19"
+      ],
+      "target": "ScheduleE:0:20",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulee_32_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleE:0:30",
+        "ScheduleE:0:31"
+      ],
+      "target": "ScheduleE:0:32",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulee_37_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleE:0:35",
+        "ScheduleE:0:36"
+      ],
+      "target": "ScheduleE:0:37",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulee_41_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleE:0:26",
+        "ScheduleE:0:32",
+        "ScheduleE:0:37",
+        "ScheduleE:0:39",
+        "ScheduleE:0:40"
+      ],
+      "target": "ScheduleE:0:41",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulee_42_sum_optional",
+      "type": "SUM",
+      "inputs": [
+        "4835:0:7",
+        "K1-1065:*:box14_code_B",
+        "K1-1120S:*:box17_code_AN",
+        "K1-1041:*:box14_code_F"
+      ],
+      "target": "ScheduleE:0:42",
+      "tolerance": 1,
+      "required_if": "ANY_INPUT_PRESENT",
+      "missing_input_policy": "treat_as_zero",
+      "relationship_scope": "cross_form",
+      "notes": "Optional aggregation sources; missing inputs treated as 0 if absent."
+    },
+    {
+      "rule_id": "scheduleh_26_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleH:0:16",
+        "ScheduleH:0:25"
+      ],
+      "target": "ScheduleH:0:26",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "scheduleh_8_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleH:0:2",
+        "ScheduleH:0:4",
+        "ScheduleH:0:6",
+        "ScheduleH:0:7"
+      ],
+      "target": "ScheduleH:0:8",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulese_12_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleSE:0:10",
+        "ScheduleSE:0:11"
+      ],
+      "target": "ScheduleSE:0:12",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulese_1_sum_optional",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleF:0:34",
+        "K1-1065:*:box14_code_B"
+      ],
+      "target": "ScheduleSE:0:1",
+      "tolerance": 1,
+      "required_if": "ANY_INPUT_PRESENT",
+      "missing_input_policy": "treat_as_zero",
+      "relationship_scope": "cross_form",
+      "notes": "Decision: optional inputs; absent forms contribute 0."
+    },
+    {
+      "rule_id": "schedulese_2_sum_optional",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleC:0:31",
+        "K1-1065:*:box14_code_A"
+      ],
+      "target": "ScheduleSE:0:2",
+      "tolerance": 1,
+      "required_if": "ANY_INPUT_PRESENT",
+      "missing_input_policy": "treat_as_zero",
+      "relationship_scope": "cross_form",
+      "notes": "Decision: optional inputs; absent forms contribute 0."
+    },
+    {
+      "rule_id": "schedulese_3_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleSE:0:1a",
+        "ScheduleSE:0:1b",
+        "ScheduleSE:0:2"
+      ],
+      "target": "ScheduleSE:0:3",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulese_6_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleSE:0:4c",
+        "ScheduleSE:0:5b"
+      ],
+      "target": "ScheduleSE:0:6",
+      "tolerance": 1
+    },
+    {
+      "rule_id": "schedulese_8b_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "4137:0:10"
+      ],
+      "target": "ScheduleSE:0:8b",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedulese_8c_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "8919:0:10"
+      ],
+      "target": "ScheduleSE:0:8c",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    {
+      "rule_id": "schedulese_8d_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleSE:0:8a",
+        "ScheduleSE:0:8b",
+        "ScheduleSE:0:8c"
+      ],
+      "target": "ScheduleSE:0:8d",
+      "tolerance": 1
+    }
+  ],
+  "rule_by_id": {
+    "1040_10_matches_schedule1_26": {
+      "rule_id": "1040_10_matches_schedule1_26",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule1:0:26"
+      ],
+      "target": "1040:0:10",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_11_difference": {
+      "rule_id": "1040_11_difference",
+      "type": "DIFFERENCE",
+      "inputs": [
+        "1040:0:9",
+        "1040:0:10"
+      ],
+      "target": "1040:0:11",
+      "tolerance": 1,
+      "formula": "input_0 - input_1"
+    },
+    "1040_13_from_8995_or_8995a": {
+      "rule_id": "1040_13_from_8995_or_8995a",
+      "type": "ANY_OF",
+      "alternatives": [
+        {
+          "form": "8995",
+          "line_hint": "line_for_1040_13"
+        },
+        {
+          "form": "8995-A",
+          "line_hint": "line_for_1040_13"
+        }
+      ],
+      "inputs": [
+        "8995:0:line_for_1040_13",
+        "8995-A:0:line_for_1040_13"
+      ],
+      "target": "1040:0:13",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "required_if": "Form8995Present OR Form8995APresent",
+      "notes": "Line 13 can come from Form 8995 or Form 8995-A depending on filer profile."
+    },
+    "1040_14_sum_subfields": {
+      "rule_id": "1040_14_sum_subfields",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:12e",
+        "1040:0:13a",
+        "1040:0:13b"
+      ],
+      "target": "1040:0:14",
+      "tolerance": 1,
+      "required_if": "Line12ePresent OR Line13aPresent OR Line13bPresent",
+      "notes": "Subfield-aware version for XML/XSD datasets exposing 12e/13a/13b."
+    },
+    "1040_15_difference": {
+      "rule_id": "1040_15_difference",
+      "type": "MAX",
+      "inputs": [
+        "1040:0:11",
+        "1040:0:14"
+      ],
+      "target": "1040:0:15",
+      "tolerance": 1,
+      "formula": "max(input_0 - input_1, 0)"
+    },
+    "1040_17_matches_schedule2_3": {
+      "rule_id": "1040_17_matches_schedule2_3",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule2:0:3"
+      ],
+      "target": "1040:0:17",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_18_sum": {
+      "rule_id": "1040_18_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:16",
+        "1040:0:17"
+      ],
+      "target": "1040:0:18",
+      "tolerance": 1
+    },
+    "1040_19_from_schedule8812": {
+      "rule_id": "1040_19_from_schedule8812",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule8812:0:line_for_1040_19"
+      ],
+      "target": "1040:0:19",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "line_resolution_required": true,
+      "notes": "Schedule 8812 line mapping is required from schedule-specific definitions."
+    },
+    "1040_1a_sum_w2_box1": {
+      "rule_id": "1040_1a_sum_w2_box1",
+      "type": "SUM",
+      "inputs": [
+        "W2:*:box1"
+      ],
+      "target": "1040:0:1a",
+      "tolerance": 1,
+      "relationship_scope": "cross_form",
+      "aggregation_scope": "all_instances"
+    },
+    "1040_1e_matches_2441_26": {
+      "rule_id": "1040_1e_matches_2441_26",
+      "type": "EQUALS",
+      "inputs": [
+        "2441:0:26"
+      ],
+      "target": "1040:0:1e",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_1f_matches_8839_29": {
+      "rule_id": "1040_1f_matches_8839_29",
+      "type": "EQUALS",
+      "inputs": [
+        "8839:0:29"
+      ],
+      "target": "1040:0:1f",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_1g_matches_8919_6": {
+      "rule_id": "1040_1g_matches_8919_6",
+      "type": "EQUALS",
+      "inputs": [
+        "8919:0:6"
+      ],
+      "target": "1040:0:1g",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_1z_sum": {
+      "rule_id": "1040_1z_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:1a",
+        "1040:0:1b",
+        "1040:0:1c",
+        "1040:0:1d",
+        "1040:0:1e",
+        "1040:0:1f",
+        "1040:0:1g",
+        "1040:0:1h"
+      ],
+      "target": "1040:0:1z",
+      "tolerance": 1
+    },
+    "1040_20_matches_schedule3_8": {
+      "rule_id": "1040_20_matches_schedule3_8",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule3:0:8"
+      ],
+      "target": "1040:0:20",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_21_sum": {
+      "rule_id": "1040_21_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:19",
+        "1040:0:20"
+      ],
+      "target": "1040:0:21",
+      "tolerance": 1
+    },
+    "1040_22_difference": {
+      "rule_id": "1040_22_difference",
+      "type": "MAX",
+      "inputs": [
+        "1040:0:18",
+        "1040:0:21"
+      ],
+      "target": "1040:0:22",
+      "tolerance": 1,
+      "formula": "max(input_0 - input_1, 0)",
+      "notes": "Two-step operation: subtraction with non-negative floor."
+    },
+    "1040_23_matches_schedule2_21": {
+      "rule_id": "1040_23_matches_schedule2_21",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule2:0:21"
+      ],
+      "target": "1040:0:23",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_24_sum": {
+      "rule_id": "1040_24_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:22",
+        "1040:0:23"
+      ],
+      "target": "1040:0:24",
+      "tolerance": 1
+    },
+    "1040_25a_sum_w2_withholding": {
+      "rule_id": "1040_25a_sum_w2_withholding",
+      "type": "SUM",
+      "inputs": [
+        "W2:*:box2"
+      ],
+      "target": "1040:0:25a",
+      "tolerance": 1,
+      "relationship_scope": "cross_form",
+      "aggregation_scope": "all_instances",
+      "notes": "Federal income tax withheld from Form W-2 box 2."
+    },
+    "1040_25b_sum_1099_withholding": {
+      "rule_id": "1040_25b_sum_1099_withholding",
+      "type": "SUM",
+      "inputs": [
+        "1099:*:federal_income_tax_withheld"
+      ],
+      "target": "1040:0:25b",
+      "tolerance": 1,
+      "relationship_scope": "cross_form",
+      "aggregation_scope": "all_instances",
+      "notes": "Withholding aggregated across applicable 1099 series forms."
+    },
+    "1040_25d_sum": {
+      "rule_id": "1040_25d_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:25a",
+        "1040:0:25b",
+        "1040:0:25c"
+      ],
+      "target": "1040:0:25d",
+      "tolerance": 1
+    },
+    "1040_28_from_schedule8812": {
+      "rule_id": "1040_28_from_schedule8812",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule8812:0:line_for_1040_28"
+      ],
+      "target": "1040:0:28",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "line_resolution_required": true,
+      "notes": "Schedule 8812 line mapping is required from schedule-specific definitions."
+    },
+    "1040_29_matches_8863_8": {
+      "rule_id": "1040_29_matches_8863_8",
+      "type": "EQUALS",
+      "inputs": [
+        "8863:0:8"
+      ],
+      "target": "1040:0:29",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_31_matches_schedule3_15": {
+      "rule_id": "1040_31_matches_schedule3_15",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule3:0:15"
+      ],
+      "target": "1040:0:31",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_32_sum": {
+      "rule_id": "1040_32_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:27",
+        "1040:0:28",
+        "1040:0:29",
+        "1040:0:31"
+      ],
+      "target": "1040:0:32",
+      "tolerance": 1
+    },
+    "1040_33_sum": {
+      "rule_id": "1040_33_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:25d",
+        "1040:0:26",
+        "1040:0:32"
+      ],
+      "target": "1040:0:33",
+      "tolerance": 1
+    },
+    "1040_34_difference": {
+      "rule_id": "1040_34_difference",
+      "type": "DIFFERENCE",
+      "inputs": [
+        "1040:0:33",
+        "1040:0:24"
+      ],
+      "target": "1040:0:34",
+      "tolerance": 1,
+      "formula": "input_0 - input_1"
+    },
+    "1040_37_difference": {
+      "rule_id": "1040_37_difference",
+      "type": "DIFFERENCE",
+      "inputs": [
+        "1040:0:24",
+        "1040:0:33"
+      ],
+      "target": "1040:0:37",
+      "tolerance": 1,
+      "formula": "input_0 - input_1"
+    },
+    "1040_8_matches_schedule1_10": {
+      "rule_id": "1040_8_matches_schedule1_10",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule1:0:10"
+      ],
+      "target": "1040:0:8",
+      "tolerance": 0,
+      "relationship_scope": "cross_form"
+    },
+    "1040_9_sum": {
+      "rule_id": "1040_9_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:1z",
+        "1040:0:2b",
+        "1040:0:3b",
+        "1040:0:4b",
+        "1040:0:5b",
+        "1040:0:6b",
+        "1040:0:7",
+        "1040:0:8"
+      ],
+      "target": "1040:0:9",
+      "tolerance": 1
+    },
+    "1040_sr_18_sum": {
+      "rule_id": "1040_sr_18_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040-SR:0:13c",
+        "1040-SR:0:17"
+      ],
+      "target": "1040-SR:0:18",
+      "tolerance": 1
+    },
+    "schedule1_10_sum": {
+      "rule_id": "schedule1_10_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule1:0:1",
+        "Schedule1:0:2",
+        "Schedule1:0:3",
+        "Schedule1:0:4",
+        "Schedule1:0:5",
+        "Schedule1:0:6",
+        "Schedule1:0:7",
+        "Schedule1:0:9"
+      ],
+      "target": "Schedule1:0:10",
+      "tolerance": 1
+    },
+    "schedule1_25_sum": {
+      "rule_id": "schedule1_25_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule1:0:24a",
+        "Schedule1:0:24b",
+        "Schedule1:0:24c",
+        "Schedule1:0:24d",
+        "Schedule1:0:24e",
+        "Schedule1:0:24f",
+        "Schedule1:0:24g",
+        "Schedule1:0:24h",
+        "Schedule1:0:24i",
+        "Schedule1:0:24j",
+        "Schedule1:0:24k",
+        "Schedule1:0:24l",
+        "Schedule1:0:24m",
+        "Schedule1:0:24n",
+        "Schedule1:0:24o",
+        "Schedule1:0:24p",
+        "Schedule1:0:24q",
+        "Schedule1:0:24r",
+        "Schedule1:0:24s",
+        "Schedule1:0:24t",
+        "Schedule1:0:24u",
+        "Schedule1:0:24v",
+        "Schedule1:0:24w",
+        "Schedule1:0:24x",
+        "Schedule1:0:24y",
+        "Schedule1:0:24z"
+      ],
+      "target": "Schedule1:0:25",
+      "tolerance": 1
+    },
+    "schedule1_26_sum": {
+      "rule_id": "schedule1_26_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule1:0:11",
+        "Schedule1:0:12",
+        "Schedule1:0:13",
+        "Schedule1:0:14",
+        "Schedule1:0:15",
+        "Schedule1:0:16",
+        "Schedule1:0:17",
+        "Schedule1:0:18",
+        "Schedule1:0:19",
+        "Schedule1:0:20",
+        "Schedule1:0:21",
+        "Schedule1:0:22",
+        "Schedule1:0:23",
+        "Schedule1:0:25"
+      ],
+      "target": "Schedule1:0:26",
+      "tolerance": 1
+    },
+    "schedule1_9_sum": {
+      "rule_id": "schedule1_9_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule1:0:8a",
+        "Schedule1:0:8b",
+        "Schedule1:0:8c",
+        "Schedule1:0:8d",
+        "Schedule1:0:8e",
+        "Schedule1:0:8f",
+        "Schedule1:0:8g",
+        "Schedule1:0:8h",
+        "Schedule1:0:8i",
+        "Schedule1:0:8j",
+        "Schedule1:0:8k",
+        "Schedule1:0:8l",
+        "Schedule1:0:8m",
+        "Schedule1:0:8n",
+        "Schedule1:0:8o",
+        "Schedule1:0:8p",
+        "Schedule1:0:8q",
+        "Schedule1:0:8r",
+        "Schedule1:0:8s",
+        "Schedule1:0:8t",
+        "Schedule1:0:8u",
+        "Schedule1:0:8v",
+        "Schedule1:0:8w",
+        "Schedule1:0:8x",
+        "Schedule1:0:8y",
+        "Schedule1:0:8z"
+      ],
+      "target": "Schedule1:0:9",
+      "tolerance": 1
+    },
+    "schedule2_17q_equals": {
+      "rule_id": "schedule2_17q_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "8621:0:24"
+      ],
+      "target": "Schedule2:0:17q",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedule2_18_sum": {
+      "rule_id": "schedule2_18_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:17a",
+        "Schedule2:0:17b",
+        "Schedule2:0:17c",
+        "Schedule2:0:17d",
+        "Schedule2:0:17e",
+        "Schedule2:0:17f",
+        "Schedule2:0:17g",
+        "Schedule2:0:17h",
+        "Schedule2:0:17i",
+        "Schedule2:0:17j",
+        "Schedule2:0:17k",
+        "Schedule2:0:17l",
+        "Schedule2:0:17m",
+        "Schedule2:0:17n",
+        "Schedule2:0:17o",
+        "Schedule2:0:17p",
+        "Schedule2:0:17q",
+        "Schedule2:0:17r",
+        "Schedule2:0:17s",
+        "Schedule2:0:17t",
+        "Schedule2:0:17u",
+        "Schedule2:0:17v",
+        "Schedule2:0:17w",
+        "Schedule2:0:17x",
+        "Schedule2:0:17y",
+        "Schedule2:0:17z"
+      ],
+      "target": "Schedule2:0:18",
+      "tolerance": 1
+    },
+    "schedule2_19_equals": {
+      "rule_id": "schedule2_19_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "4255:0:1d"
+      ],
+      "target": "Schedule2:0:19",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedule2_1d_equals": {
+      "rule_id": "schedule2_1d_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "4255:0:2a"
+      ],
+      "target": "Schedule2:0:1d",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedule2_1z_sum": {
+      "rule_id": "schedule2_1z_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:1a",
+        "Schedule2:0:1b",
+        "Schedule2:0:1c",
+        "Schedule2:0:1d",
+        "Schedule2:0:1e",
+        "Schedule2:0:1f",
+        "Schedule2:0:1g",
+        "Schedule2:0:1h",
+        "Schedule2:0:1i",
+        "Schedule2:0:1j",
+        "Schedule2:0:1k",
+        "Schedule2:0:1l",
+        "Schedule2:0:1m",
+        "Schedule2:0:1n",
+        "Schedule2:0:1o",
+        "Schedule2:0:1p",
+        "Schedule2:0:1q",
+        "Schedule2:0:1r",
+        "Schedule2:0:1s",
+        "Schedule2:0:1t",
+        "Schedule2:0:1u",
+        "Schedule2:0:1v",
+        "Schedule2:0:1w",
+        "Schedule2:0:1x",
+        "Schedule2:0:1y"
+      ],
+      "target": "Schedule2:0:1z",
+      "tolerance": 1
+    },
+    "schedule2_21_sum": {
+      "rule_id": "schedule2_21_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:4",
+        "Schedule2:0:7",
+        "Schedule2:0:8",
+        "Schedule2:0:9",
+        "Schedule2:0:10",
+        "Schedule2:0:11",
+        "Schedule2:0:12",
+        "Schedule2:0:13",
+        "Schedule2:0:14",
+        "Schedule2:0:15",
+        "Schedule2:0:16",
+        "Schedule2:0:18",
+        "Schedule2:0:19"
+      ],
+      "target": "Schedule2:0:21",
+      "tolerance": 1
+    },
+    "schedule2_3_sum": {
+      "rule_id": "schedule2_3_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:1z",
+        "Schedule2:0:2"
+      ],
+      "target": "Schedule2:0:3",
+      "tolerance": 1
+    },
+    "schedule2_7_sum": {
+      "rule_id": "schedule2_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule2:0:5",
+        "Schedule2:0:6"
+      ],
+      "target": "Schedule2:0:7",
+      "tolerance": 1
+    },
+    "schedule3_14_sum": {
+      "rule_id": "schedule3_14_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule3:0:13a",
+        "Schedule3:0:13b",
+        "Schedule3:0:13c",
+        "Schedule3:0:13d",
+        "Schedule3:0:13e",
+        "Schedule3:0:13f",
+        "Schedule3:0:13g",
+        "Schedule3:0:13h",
+        "Schedule3:0:13i",
+        "Schedule3:0:13j",
+        "Schedule3:0:13k",
+        "Schedule3:0:13l",
+        "Schedule3:0:13m",
+        "Schedule3:0:13n",
+        "Schedule3:0:13o",
+        "Schedule3:0:13p",
+        "Schedule3:0:13q",
+        "Schedule3:0:13r",
+        "Schedule3:0:13s",
+        "Schedule3:0:13t",
+        "Schedule3:0:13u",
+        "Schedule3:0:13v",
+        "Schedule3:0:13w",
+        "Schedule3:0:13x",
+        "Schedule3:0:13y",
+        "Schedule3:0:13z"
+      ],
+      "target": "Schedule3:0:14",
+      "tolerance": 1
+    },
+    "schedule3_15_sum": {
+      "rule_id": "schedule3_15_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule3:0:9",
+        "Schedule3:0:10",
+        "Schedule3:0:11",
+        "Schedule3:0:12",
+        "Schedule3:0:14"
+      ],
+      "target": "Schedule3:0:15",
+      "tolerance": 1
+    },
+    "schedule3_2_equals": {
+      "rule_id": "schedule3_2_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "2441:0:11"
+      ],
+      "target": "Schedule3:0:2",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedule3_3_equals": {
+      "rule_id": "schedule3_3_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "8863:0:19"
+      ],
+      "target": "Schedule3:0:3",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedule3_5a_equals": {
+      "rule_id": "schedule3_5a_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "5695:0:15"
+      ],
+      "target": "Schedule3:0:5a",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedule3_5b_equals": {
+      "rule_id": "schedule3_5b_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "5695:0:32"
+      ],
+      "target": "Schedule3:0:5b",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedule3_6l_equals": {
+      "rule_id": "schedule3_6l_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "8978:0:14"
+      ],
+      "target": "Schedule3:0:6l",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedule3_7_sum": {
+      "rule_id": "schedule3_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule3:0:6a",
+        "Schedule3:0:6b",
+        "Schedule3:0:6c",
+        "Schedule3:0:6d",
+        "Schedule3:0:6e",
+        "Schedule3:0:6f",
+        "Schedule3:0:6g",
+        "Schedule3:0:6h",
+        "Schedule3:0:6i",
+        "Schedule3:0:6j",
+        "Schedule3:0:6k",
+        "Schedule3:0:6l",
+        "Schedule3:0:6m",
+        "Schedule3:0:6n",
+        "Schedule3:0:6o",
+        "Schedule3:0:6p",
+        "Schedule3:0:6q",
+        "Schedule3:0:6r",
+        "Schedule3:0:6s",
+        "Schedule3:0:6t",
+        "Schedule3:0:6u",
+        "Schedule3:0:6v",
+        "Schedule3:0:6w",
+        "Schedule3:0:6x",
+        "Schedule3:0:6y",
+        "Schedule3:0:6z"
+      ],
+      "target": "Schedule3:0:7",
+      "tolerance": 1
+    },
+    "schedule3_8_sum": {
+      "rule_id": "schedule3_8_sum",
+      "type": "SUM",
+      "inputs": [
+        "Schedule3:0:1",
+        "Schedule3:0:2",
+        "Schedule3:0:3",
+        "Schedule3:0:4",
+        "Schedule3:0:5a",
+        "Schedule3:0:5b",
+        "Schedule3:0:7"
+      ],
+      "target": "Schedule3:0:8",
+      "tolerance": 1
+    },
+    "schedulea_10_sum": {
+      "rule_id": "schedulea_10_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:8e",
+        "ScheduleA:0:9"
+      ],
+      "target": "ScheduleA:0:10",
+      "tolerance": 1
+    },
+    "schedulea_14_sum": {
+      "rule_id": "schedulea_14_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:11",
+        "ScheduleA:0:12",
+        "ScheduleA:0:13"
+      ],
+      "target": "ScheduleA:0:14",
+      "tolerance": 1
+    },
+    "schedulea_5d_sum": {
+      "rule_id": "schedulea_5d_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:5a",
+        "ScheduleA:0:5b",
+        "ScheduleA:0:5c"
+      ],
+      "target": "ScheduleA:0:5d",
+      "tolerance": 1
+    },
+    "schedulea_7_sum": {
+      "rule_id": "schedulea_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:5e",
+        "ScheduleA:0:6"
+      ],
+      "target": "ScheduleA:0:7",
+      "tolerance": 1
+    },
+    "schedulea_8e_sum": {
+      "rule_id": "schedulea_8e_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleA:0:8a",
+        "ScheduleA:0:8b",
+        "ScheduleA:0:8c"
+      ],
+      "target": "ScheduleA:0:8e",
+      "tolerance": 1
+    },
+    "schedulec_28_sum": {
+      "rule_id": "schedulec_28_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleC:0:8",
+        "ScheduleC:0:27b"
+      ],
+      "target": "ScheduleC:0:28",
+      "tolerance": 1
+    },
+    "schedulec_40_sum": {
+      "rule_id": "schedulec_40_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleC:0:35",
+        "ScheduleC:0:36",
+        "ScheduleC:0:37",
+        "ScheduleC:0:38",
+        "ScheduleC:0:39"
+      ],
+      "target": "ScheduleC:0:40",
+      "tolerance": 1
+    },
+    "schedulec_7_sum": {
+      "rule_id": "schedulec_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleC:0:5",
+        "ScheduleC:0:6"
+      ],
+      "target": "ScheduleC:0:7",
+      "tolerance": 1
+    },
+    "scheduled_15_sum": {
+      "rule_id": "scheduled_15_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleD:0:8a",
+        "ScheduleD:0:8b",
+        "ScheduleD:0:8c",
+        "ScheduleD:0:8d",
+        "ScheduleD:0:8e",
+        "ScheduleD:0:8f",
+        "ScheduleD:0:8g",
+        "ScheduleD:0:8h",
+        "ScheduleD:0:8i",
+        "ScheduleD:0:8j",
+        "ScheduleD:0:8k",
+        "ScheduleD:0:8l",
+        "ScheduleD:0:8m",
+        "ScheduleD:0:8n",
+        "ScheduleD:0:8o",
+        "ScheduleD:0:8p",
+        "ScheduleD:0:8q",
+        "ScheduleD:0:8r",
+        "ScheduleD:0:8s",
+        "ScheduleD:0:8t",
+        "ScheduleD:0:8u",
+        "ScheduleD:0:8v",
+        "ScheduleD:0:8w",
+        "ScheduleD:0:8x",
+        "ScheduleD:0:8y",
+        "ScheduleD:0:8z",
+        "ScheduleD:0:9",
+        "ScheduleD:0:10",
+        "ScheduleD:0:11",
+        "ScheduleD:0:12",
+        "ScheduleD:0:13",
+        "ScheduleD:0:14"
+      ],
+      "target": "ScheduleD:0:15",
+      "tolerance": 1
+    },
+    "scheduled_16_sum": {
+      "rule_id": "scheduled_16_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleD:0:7",
+        "ScheduleD:0:15"
+      ],
+      "target": "ScheduleD:0:16",
+      "tolerance": 1
+    },
+    "scheduled_7_sum": {
+      "rule_id": "scheduled_7_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleD:0:1a",
+        "ScheduleD:0:1b",
+        "ScheduleD:0:1c",
+        "ScheduleD:0:1d",
+        "ScheduleD:0:1e",
+        "ScheduleD:0:1f",
+        "ScheduleD:0:1g",
+        "ScheduleD:0:1h",
+        "ScheduleD:0:1i",
+        "ScheduleD:0:1j",
+        "ScheduleD:0:1k",
+        "ScheduleD:0:1l",
+        "ScheduleD:0:1m",
+        "ScheduleD:0:1n",
+        "ScheduleD:0:1o",
+        "ScheduleD:0:1p",
+        "ScheduleD:0:1q",
+        "ScheduleD:0:1r",
+        "ScheduleD:0:1s",
+        "ScheduleD:0:1t",
+        "ScheduleD:0:1u",
+        "ScheduleD:0:1v",
+        "ScheduleD:0:1w",
+        "ScheduleD:0:1x",
+        "ScheduleD:0:1y",
+        "ScheduleD:0:1z",
+        "ScheduleD:0:2",
+        "ScheduleD:0:3",
+        "ScheduleD:0:4",
+        "ScheduleD:0:5",
+        "ScheduleD:0:6"
+      ],
+      "target": "ScheduleD:0:7",
+      "tolerance": 1
+    },
+    "schedulee_20_sum": {
+      "rule_id": "schedulee_20_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleE:0:5",
+        "ScheduleE:0:6",
+        "ScheduleE:0:7",
+        "ScheduleE:0:8",
+        "ScheduleE:0:9",
+        "ScheduleE:0:10",
+        "ScheduleE:0:11",
+        "ScheduleE:0:12",
+        "ScheduleE:0:13",
+        "ScheduleE:0:14",
+        "ScheduleE:0:15",
+        "ScheduleE:0:16",
+        "ScheduleE:0:17",
+        "ScheduleE:0:18",
+        "ScheduleE:0:19"
+      ],
+      "target": "ScheduleE:0:20",
+      "tolerance": 1
+    },
+    "schedulee_32_sum": {
+      "rule_id": "schedulee_32_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleE:0:30",
+        "ScheduleE:0:31"
+      ],
+      "target": "ScheduleE:0:32",
+      "tolerance": 1
+    },
+    "schedulee_37_sum": {
+      "rule_id": "schedulee_37_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleE:0:35",
+        "ScheduleE:0:36"
+      ],
+      "target": "ScheduleE:0:37",
+      "tolerance": 1
+    },
+    "schedulee_41_sum": {
+      "rule_id": "schedulee_41_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleE:0:26",
+        "ScheduleE:0:32",
+        "ScheduleE:0:37",
+        "ScheduleE:0:39",
+        "ScheduleE:0:40"
+      ],
+      "target": "ScheduleE:0:41",
+      "tolerance": 1
+    },
+    "schedulee_42_sum_optional": {
+      "rule_id": "schedulee_42_sum_optional",
+      "type": "SUM",
+      "inputs": [
+        "4835:0:7",
+        "K1-1065:*:box14_code_B",
+        "K1-1120S:*:box17_code_AN",
+        "K1-1041:*:box14_code_F"
+      ],
+      "target": "ScheduleE:0:42",
+      "tolerance": 1,
+      "required_if": "ANY_INPUT_PRESENT",
+      "missing_input_policy": "treat_as_zero",
+      "relationship_scope": "cross_form",
+      "notes": "Optional aggregation sources; missing inputs treated as 0 if absent."
+    },
+    "scheduleh_26_sum": {
+      "rule_id": "scheduleh_26_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleH:0:16",
+        "ScheduleH:0:25"
+      ],
+      "target": "ScheduleH:0:26",
+      "tolerance": 1
+    },
+    "scheduleh_8_sum": {
+      "rule_id": "scheduleh_8_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleH:0:2",
+        "ScheduleH:0:4",
+        "ScheduleH:0:6",
+        "ScheduleH:0:7"
+      ],
+      "target": "ScheduleH:0:8",
+      "tolerance": 1
+    },
+    "schedulese_12_sum": {
+      "rule_id": "schedulese_12_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleSE:0:10",
+        "ScheduleSE:0:11"
+      ],
+      "target": "ScheduleSE:0:12",
+      "tolerance": 1
+    },
+    "schedulese_1_sum_optional": {
+      "rule_id": "schedulese_1_sum_optional",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleF:0:34",
+        "K1-1065:*:box14_code_B"
+      ],
+      "target": "ScheduleSE:0:1",
+      "tolerance": 1,
+      "required_if": "ANY_INPUT_PRESENT",
+      "missing_input_policy": "treat_as_zero",
+      "relationship_scope": "cross_form",
+      "notes": "Decision: optional inputs; absent forms contribute 0."
+    },
+    "schedulese_2_sum_optional": {
+      "rule_id": "schedulese_2_sum_optional",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleC:0:31",
+        "K1-1065:*:box14_code_A"
+      ],
+      "target": "ScheduleSE:0:2",
+      "tolerance": 1,
+      "required_if": "ANY_INPUT_PRESENT",
+      "missing_input_policy": "treat_as_zero",
+      "relationship_scope": "cross_form",
+      "notes": "Decision: optional inputs; absent forms contribute 0."
+    },
+    "schedulese_3_sum": {
+      "rule_id": "schedulese_3_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleSE:0:1a",
+        "ScheduleSE:0:1b",
+        "ScheduleSE:0:2"
+      ],
+      "target": "ScheduleSE:0:3",
+      "tolerance": 1
+    },
+    "schedulese_6_sum": {
+      "rule_id": "schedulese_6_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleSE:0:4c",
+        "ScheduleSE:0:5b"
+      ],
+      "target": "ScheduleSE:0:6",
+      "tolerance": 1
+    },
+    "schedulese_8b_equals": {
+      "rule_id": "schedulese_8b_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "4137:0:10"
+      ],
+      "target": "ScheduleSE:0:8b",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedulese_8c_equals": {
+      "rule_id": "schedulese_8c_equals",
+      "type": "EQUALS",
+      "inputs": [
+        "8919:0:10"
+      ],
+      "target": "ScheduleSE:0:8c",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "notes": "Cross-form source reference inferred from 'from Form/Schedule ... line ...'."
+    },
+    "schedulese_8d_sum": {
+      "rule_id": "schedulese_8d_sum",
+      "type": "SUM",
+      "inputs": [
+        "ScheduleSE:0:8a",
+        "ScheduleSE:0:8b",
+        "ScheduleSE:0:8c"
+      ],
+      "target": "ScheduleSE:0:8d",
+      "tolerance": 1
+    }
+  },
+  "producer_of": {
+    "1040:0:10": "1040_10_matches_schedule1_26",
+    "1040:0:11": "1040_11_difference",
+    "1040:0:13": "1040_13_from_8995_or_8995a",
+    "1040:0:14": "1040_14_sum_subfields",
+    "1040:0:15": "1040_15_difference",
+    "1040:0:17": "1040_17_matches_schedule2_3",
+    "1040:0:18": "1040_18_sum",
+    "1040:0:19": "1040_19_from_schedule8812",
+    "1040:0:1a": "1040_1a_sum_w2_box1",
+    "1040:0:1e": "1040_1e_matches_2441_26",
+    "1040:0:1f": "1040_1f_matches_8839_29",
+    "1040:0:1g": "1040_1g_matches_8919_6",
+    "1040:0:1z": "1040_1z_sum",
+    "1040:0:20": "1040_20_matches_schedule3_8",
+    "1040:0:21": "1040_21_sum",
+    "1040:0:22": "1040_22_difference",
+    "1040:0:23": "1040_23_matches_schedule2_21",
+    "1040:0:24": "1040_24_sum",
+    "1040:0:25a": "1040_25a_sum_w2_withholding",
+    "1040:0:25b": "1040_25b_sum_1099_withholding",
+    "1040:0:25d": "1040_25d_sum",
+    "1040:0:28": "1040_28_from_schedule8812",
+    "1040:0:29": "1040_29_matches_8863_8",
+    "1040:0:31": "1040_31_matches_schedule3_15",
+    "1040:0:32": "1040_32_sum",
+    "1040:0:33": "1040_33_sum",
+    "1040:0:34": "1040_34_difference",
+    "1040:0:37": "1040_37_difference",
+    "1040:0:8": "1040_8_matches_schedule1_10",
+    "1040:0:9": "1040_9_sum",
+    "1040-SR:0:18": "1040_sr_18_sum",
+    "Schedule1:0:10": "schedule1_10_sum",
+    "Schedule1:0:25": "schedule1_25_sum",
+    "Schedule1:0:26": "schedule1_26_sum",
+    "Schedule1:0:9": "schedule1_9_sum",
+    "Schedule2:0:17q": "schedule2_17q_equals",
+    "Schedule2:0:18": "schedule2_18_sum",
+    "Schedule2:0:19": "schedule2_19_equals",
+    "Schedule2:0:1d": "schedule2_1d_equals",
+    "Schedule2:0:1z": "schedule2_1z_sum",
+    "Schedule2:0:21": "schedule2_21_sum",
+    "Schedule2:0:3": "schedule2_3_sum",
+    "Schedule2:0:7": "schedule2_7_sum",
+    "Schedule3:0:14": "schedule3_14_sum",
+    "Schedule3:0:15": "schedule3_15_sum",
+    "Schedule3:0:2": "schedule3_2_equals",
+    "Schedule3:0:3": "schedule3_3_equals",
+    "Schedule3:0:5a": "schedule3_5a_equals",
+    "Schedule3:0:5b": "schedule3_5b_equals",
+    "Schedule3:0:6l": "schedule3_6l_equals",
+    "Schedule3:0:7": "schedule3_7_sum",
+    "Schedule3:0:8": "schedule3_8_sum",
+    "ScheduleA:0:10": "schedulea_10_sum",
+    "ScheduleA:0:14": "schedulea_14_sum",
+    "ScheduleA:0:5d": "schedulea_5d_sum",
+    "ScheduleA:0:7": "schedulea_7_sum",
+    "ScheduleA:0:8e": "schedulea_8e_sum",
+    "ScheduleC:0:28": "schedulec_28_sum",
+    "ScheduleC:0:40": "schedulec_40_sum",
+    "ScheduleC:0:7": "schedulec_7_sum",
+    "ScheduleD:0:15": "scheduled_15_sum",
+    "ScheduleD:0:16": "scheduled_16_sum",
+    "ScheduleD:0:7": "scheduled_7_sum",
+    "ScheduleE:0:20": "schedulee_20_sum",
+    "ScheduleE:0:32": "schedulee_32_sum",
+    "ScheduleE:0:37": "schedulee_37_sum",
+    "ScheduleE:0:41": "schedulee_41_sum",
+    "ScheduleE:0:42": "schedulee_42_sum_optional",
+    "ScheduleH:0:26": "scheduleh_26_sum",
+    "ScheduleH:0:8": "scheduleh_8_sum",
+    "ScheduleSE:0:12": "schedulese_12_sum",
+    "ScheduleSE:0:1": "schedulese_1_sum_optional",
+    "ScheduleSE:0:2": "schedulese_2_sum_optional",
+    "ScheduleSE:0:3": "schedulese_3_sum",
+    "ScheduleSE:0:6": "schedulese_6_sum",
+    "ScheduleSE:0:8b": "schedulese_8b_equals",
+    "ScheduleSE:0:8c": "schedulese_8c_equals",
+    "ScheduleSE:0:8d": "schedulese_8d_sum"
+  },
+  "rule_graph": {
+    "schedule1_26_sum": [
+      "1040_10_matches_schedule1_26"
+    ],
+    "1040_9_sum": [
+      "1040_11_difference"
+    ],
+    "1040_10_matches_schedule1_26": [
+      "1040_11_difference"
+    ],
+    "1040_11_difference": [
+      "1040_15_difference"
+    ],
+    "1040_14_sum_subfields": [
+      "1040_15_difference"
+    ],
+    "schedule2_3_sum": [
+      "1040_17_matches_schedule2_3"
+    ],
+    "1040_17_matches_schedule2_3": [
+      "1040_18_sum"
+    ],
+    "1040_1a_sum_w2_box1": [
+      "1040_1z_sum"
+    ],
+    "1040_1e_matches_2441_26": [
+      "1040_1z_sum"
+    ],
+    "1040_1f_matches_8839_29": [
+      "1040_1z_sum"
+    ],
+    "1040_1g_matches_8919_6": [
+      "1040_1z_sum"
+    ],
+    "schedule3_8_sum": [
+      "1040_20_matches_schedule3_8"
+    ],
+    "1040_19_from_schedule8812": [
+      "1040_21_sum"
+    ],
+    "1040_20_matches_schedule3_8": [
+      "1040_21_sum"
+    ],
+    "1040_18_sum": [
+      "1040_22_difference"
+    ],
+    "1040_21_sum": [
+      "1040_22_difference"
+    ],
+    "schedule2_21_sum": [
+      "1040_23_matches_schedule2_21"
+    ],
+    "1040_22_difference": [
+      "1040_24_sum"
+    ],
+    "1040_23_matches_schedule2_21": [
+      "1040_24_sum"
+    ],
+    "1040_25a_sum_w2_withholding": [
+      "1040_25d_sum"
+    ],
+    "1040_25b_sum_1099_withholding": [
+      "1040_25d_sum"
+    ],
+    "schedule3_15_sum": [
+      "1040_31_matches_schedule3_15"
+    ],
+    "1040_28_from_schedule8812": [
+      "1040_32_sum"
+    ],
+    "1040_29_matches_8863_8": [
+      "1040_32_sum"
+    ],
+    "1040_31_matches_schedule3_15": [
+      "1040_32_sum"
+    ],
+    "1040_25d_sum": [
+      "1040_33_sum"
+    ],
+    "1040_32_sum": [
+      "1040_33_sum"
+    ],
+    "1040_33_sum": [
+      "1040_34_difference",
+      "1040_37_difference"
+    ],
+    "1040_24_sum": [
+      "1040_34_difference",
+      "1040_37_difference"
+    ],
+    "schedule1_10_sum": [
+      "1040_8_matches_schedule1_10"
+    ],
+    "1040_1z_sum": [
+      "1040_9_sum"
+    ],
+    "1040_8_matches_schedule1_10": [
+      "1040_9_sum"
+    ],
+    "schedule1_9_sum": [
+      "schedule1_10_sum"
+    ],
+    "schedule1_25_sum": [
+      "schedule1_26_sum"
+    ],
+    "schedule2_17q_equals": [
+      "schedule2_18_sum"
+    ],
+    "schedule2_1d_equals": [
+      "schedule2_1z_sum"
+    ],
+    "schedule2_7_sum": [
+      "schedule2_21_sum"
+    ],
+    "schedule2_18_sum": [
+      "schedule2_21_sum"
+    ],
+    "schedule2_19_equals": [
+      "schedule2_21_sum"
+    ],
+    "schedule2_1z_sum": [
+      "schedule2_3_sum"
+    ],
+    "schedule3_14_sum": [
+      "schedule3_15_sum"
+    ],
+    "schedule3_6l_equals": [
+      "schedule3_7_sum"
+    ],
+    "schedule3_2_equals": [
+      "schedule3_8_sum"
+    ],
+    "schedule3_3_equals": [
+      "schedule3_8_sum"
+    ],
+    "schedule3_5a_equals": [
+      "schedule3_8_sum"
+    ],
+    "schedule3_5b_equals": [
+      "schedule3_8_sum"
+    ],
+    "schedule3_7_sum": [
+      "schedule3_8_sum"
+    ],
+    "schedulea_8e_sum": [
+      "schedulea_10_sum"
+    ],
+    "scheduled_7_sum": [
+      "scheduled_16_sum"
+    ],
+    "scheduled_15_sum": [
+      "scheduled_16_sum"
+    ],
+    "schedulee_32_sum": [
+      "schedulee_41_sum"
+    ],
+    "schedulee_37_sum": [
+      "schedulee_41_sum"
+    ],
+    "schedulese_2_sum_optional": [
+      "schedulese_3_sum"
+    ],
+    "schedulese_8b_equals": [
+      "schedulese_8d_sum"
+    ],
+    "schedulese_8c_equals": [
+      "schedulese_8d_sum"
+    ],
+    "1040_13_from_8995_or_8995a": [],
+    "1040_15_difference": [],
+    "1040_34_difference": [],
+    "1040_37_difference": [],
+    "1040_sr_18_sum": [],
+    "schedulea_10_sum": [],
+    "schedulea_14_sum": [],
+    "schedulea_5d_sum": [],
+    "schedulea_7_sum": [],
+    "schedulec_28_sum": [],
+    "schedulec_40_sum": [],
+    "schedulec_7_sum": [],
+    "scheduled_16_sum": [],
+    "schedulee_20_sum": [],
+    "schedulee_41_sum": [],
+    "schedulee_42_sum_optional": [],
+    "scheduleh_26_sum": [],
+    "scheduleh_8_sum": [],
+    "schedulese_12_sum": [],
+    "schedulese_1_sum_optional": [],
+    "schedulese_3_sum": [],
+    "schedulese_6_sum": [],
+    "schedulese_8d_sum": []
+  },
+  "in_degree": {
+    "1040_10_matches_schedule1_26": 1,
+    "1040_11_difference": 2,
+    "1040_13_from_8995_or_8995a": 0,
+    "1040_14_sum_subfields": 0,
+    "1040_15_difference": 2,
+    "1040_17_matches_schedule2_3": 1,
+    "1040_18_sum": 1,
+    "1040_19_from_schedule8812": 0,
+    "1040_1a_sum_w2_box1": 0,
+    "1040_1e_matches_2441_26": 0,
+    "1040_1f_matches_8839_29": 0,
+    "1040_1g_matches_8919_6": 0,
+    "1040_1z_sum": 4,
+    "1040_20_matches_schedule3_8": 1,
+    "1040_21_sum": 2,
+    "1040_22_difference": 2,
+    "1040_23_matches_schedule2_21": 1,
+    "1040_24_sum": 2,
+    "1040_25a_sum_w2_withholding": 0,
+    "1040_25b_sum_1099_withholding": 0,
+    "1040_25d_sum": 2,
+    "1040_28_from_schedule8812": 0,
+    "1040_29_matches_8863_8": 0,
+    "1040_31_matches_schedule3_15": 1,
+    "1040_32_sum": 3,
+    "1040_33_sum": 2,
+    "1040_34_difference": 2,
+    "1040_37_difference": 2,
+    "1040_8_matches_schedule1_10": 1,
+    "1040_9_sum": 2,
+    "1040_sr_18_sum": 0,
+    "schedule1_10_sum": 1,
+    "schedule1_25_sum": 0,
+    "schedule1_26_sum": 1,
+    "schedule1_9_sum": 0,
+    "schedule2_17q_equals": 0,
+    "schedule2_18_sum": 1,
+    "schedule2_19_equals": 0,
+    "schedule2_1d_equals": 0,
+    "schedule2_1z_sum": 1,
+    "schedule2_21_sum": 3,
+    "schedule2_3_sum": 1,
+    "schedule2_7_sum": 0,
+    "schedule3_14_sum": 0,
+    "schedule3_15_sum": 1,
+    "schedule3_2_equals": 0,
+    "schedule3_3_equals": 0,
+    "schedule3_5a_equals": 0,
+    "schedule3_5b_equals": 0,
+    "schedule3_6l_equals": 0,
+    "schedule3_7_sum": 1,
+    "schedule3_8_sum": 5,
+    "schedulea_10_sum": 1,
+    "schedulea_14_sum": 0,
+    "schedulea_5d_sum": 0,
+    "schedulea_7_sum": 0,
+    "schedulea_8e_sum": 0,
+    "schedulec_28_sum": 0,
+    "schedulec_40_sum": 0,
+    "schedulec_7_sum": 0,
+    "scheduled_15_sum": 0,
+    "scheduled_16_sum": 2,
+    "scheduled_7_sum": 0,
+    "schedulee_20_sum": 0,
+    "schedulee_32_sum": 0,
+    "schedulee_37_sum": 0,
+    "schedulee_41_sum": 2,
+    "schedulee_42_sum_optional": 0,
+    "scheduleh_26_sum": 0,
+    "scheduleh_8_sum": 0,
+    "schedulese_12_sum": 0,
+    "schedulese_1_sum_optional": 0,
+    "schedulese_2_sum_optional": 0,
+    "schedulese_3_sum": 1,
+    "schedulese_6_sum": 0,
+    "schedulese_8b_equals": 0,
+    "schedulese_8c_equals": 0,
+    "schedulese_8d_sum": 2
+  },
+  "topological_order": [
+    "1040_13_from_8995_or_8995a",
+    "1040_14_sum_subfields",
+    "1040_19_from_schedule8812",
+    "1040_1a_sum_w2_box1",
+    "1040_1e_matches_2441_26",
+    "1040_1f_matches_8839_29",
+    "1040_1g_matches_8919_6",
+    "1040_25a_sum_w2_withholding",
+    "1040_25b_sum_1099_withholding",
+    "1040_28_from_schedule8812",
+    "1040_29_matches_8863_8",
+    "1040_sr_18_sum",
+    "schedule1_25_sum",
+    "schedule1_9_sum",
+    "schedule2_17q_equals",
+    "schedule2_19_equals",
+    "schedule2_1d_equals",
+    "schedule2_7_sum",
+    "schedule3_14_sum",
+    "schedule3_2_equals",
+    "schedule3_3_equals",
+    "schedule3_5a_equals",
+    "schedule3_5b_equals",
+    "schedule3_6l_equals",
+    "schedulea_14_sum",
+    "schedulea_5d_sum",
+    "schedulea_7_sum",
+    "schedulea_8e_sum",
+    "schedulec_28_sum",
+    "schedulec_40_sum",
+    "schedulec_7_sum",
+    "scheduled_15_sum",
+    "scheduled_7_sum",
+    "schedulee_20_sum",
+    "schedulee_32_sum",
+    "schedulee_37_sum",
+    "schedulee_42_sum_optional",
+    "scheduleh_26_sum",
+    "scheduleh_8_sum",
+    "schedulese_12_sum",
+    "schedulese_1_sum_optional",
+    "schedulese_2_sum_optional",
+    "schedulese_6_sum",
+    "schedulese_8b_equals",
+    "schedulese_8c_equals",
+    "1040_1z_sum",
+    "1040_25d_sum",
+    "schedule1_26_sum",
+    "schedule1_10_sum",
+    "schedule2_18_sum",
+    "schedule2_1z_sum",
+    "schedule3_15_sum",
+    "schedule3_7_sum",
+    "schedulea_10_sum",
+    "scheduled_16_sum",
+    "schedulee_41_sum",
+    "schedulese_3_sum",
+    "schedulese_8d_sum",
+    "1040_10_matches_schedule1_26",
+    "1040_8_matches_schedule1_10",
+    "schedule2_21_sum",
+    "schedule2_3_sum",
+    "1040_31_matches_schedule3_15",
+    "schedule3_8_sum",
+    "1040_9_sum",
+    "1040_23_matches_schedule2_21",
+    "1040_17_matches_schedule2_3",
+    "1040_32_sum",
+    "1040_20_matches_schedule3_8",
+    "1040_11_difference",
+    "1040_18_sum",
+    "1040_33_sum",
+    "1040_21_sum",
+    "1040_15_difference",
+    "1040_22_difference",
+    "1040_24_sum",
+    "1040_34_difference",
+    "1040_37_difference"
+  ],
+  "cyclic_rules": []
+}

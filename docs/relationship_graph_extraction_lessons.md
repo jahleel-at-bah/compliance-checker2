@@ -54,3 +54,28 @@ This checklist captures the extraction rules that prevented misses in Form 1040 
   - extracted form text
   - deterministic pattern/heuristic tables
 - Include generator metadata and notes in output JSON.
+
+## 9) Directionality matters for schedule language
+
+- Do not blindly convert "Enter here and on Form 1040 line X" into a schedule->1040 rule.
+- Treat that as placement language; the parent form relationship usually already captures the dependency.
+- Keep these in an `excluded_directional_references` audit section so reviewers can confirm intentional exclusion.
+
+## 10) Capture arithmetic from both "Add" and "Combine"
+
+- Schedules often use `Combine lines ...` for arithmetic, especially in Schedule D and Schedule E.
+- Arithmetic extraction must parse both verbs and support ranges:
+  - numeric ranges (`7 through 16`)
+  - alpha ranges (`8a through 8z`)
+  - mixed spans (`1a through 6`)
+
+## 11) Exclude question/predicate rows from numeric rule generation
+
+- Example: Schedule D line 22 asks a yes/no question and should not become an arithmetic or equality rule.
+- Add explicit guards for known predicate-style lines to prevent false rules.
+
+## 12) Optional multi-source aggregation policy should be explicit
+
+- Some lines are additive but source forms are optional (Schedule E line 42, Schedule SE lines 1/2).
+- Use a distinct policy marker (e.g., `missing_input_policy: treat_as_zero`) and document it in metadata.
+- Keep this policy consistent across years so evaluation behavior is predictable.

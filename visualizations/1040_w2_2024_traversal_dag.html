@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traversal DAG</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #dbe2ff;
+      display: grid;
+      grid-template-columns: minmax(900px, 1fr) 360px;
+      height: 100vh;
+    }
+    #left { overflow: auto; border-right: 1px solid #2a3657; }
+    #svg { width: 100%; min-width: 2600px; min-height: 1800px; height: 100%; }
+    #right { overflow: auto; padding: 12px; }
+    .item {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      margin-bottom: 4px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      color: #cdd9ff;
+    }
+    .item:hover { background: #1a2544; border-color: #4963ab; }
+    .item.active { background: #2f4475; border-color: #9fb7ff; color: #fff; }
+    .label { fill: #fff; font-size: 11px; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="left">
+    <svg id="svg" viewBox="0 0 3000 1900">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#7f94ca"></path>
+        </marker>
+      </defs>
+      <g id="edges"></g>
+      <g id="nodes"></g>
+    </svg>
+  </div>
+  <div id="right">
+    <h3 style="margin-top:4px;">Traversal DAG</h3>
+    <div style="font-size:12px; color:#9fb1ee; margin-bottom:10px;">
+      Built from `sample_1040_w2_2024_traversal_graph.json`.<br/>
+      Column = dependency layer from Kahn-style traversal order.<br/>
+      Click an edge to highlight it.
+    </div>
+    <div id="legend" style="font-size:12px; color:#b6c6ff; margin-bottom:10px;"></div>
+    <div id="edgeList"></div>
+  </div>
+  <script>
+    const data = {"nodes": [{"id": "1040_13_from_8995_or_8995a", "x": 60, "y": 60, "type": "ANY_OF", "form_origin": "8995", "inputs": ["8995:0:line_for_1040_13", "8995-A:0:line_for_1040_13"], "target": "1040:0:13"}, {"id": "1040_14_sum_subfields", "x": 60, "y": 170, "type": "SUM", "form_origin": "1040", "inputs": ["1040:0:12e", "1040:0:13a", "1040:0:13b"], "target": "1040:0:14"}, {"id": "1040_19_from_schedule8812", "x": 60, "y": 280, "type": "EQUALS", "form_origin": "Schedule8812", "inputs": ["Schedule8812:0:line_for_1040_19"], "target": "1040:0:19"}, {"id": "1040_1a_sum_w2_box1", "x": 60, "y": 390, "type": "SUM", "form_origin": "W2", "inputs": ["W2:*:box1"], "target": "1040:0:1a"}, {"id": "1040_1e_matches_2441_26", "x": 60, "y": 500, "type": "EQUALS", "form_origin": "2441", "inputs": ["2441:0:26"], "target": "1040:0:1e"}, {"id": "1040_1f_matches_8839_29", "x": 60, "y": 610, "type": "EQUALS", "form_origin": "8839", "inputs": ["8839:0:29"], "target": "1040:0:1f"}, {"id": "1040_1g_matches_8919_6", "x": 60, "y": 720, "type": "EQUALS", "form_origin": "8919", "inputs": ["8919:0:6"], "target": "1040:0:1g"}, {"id": "1040_25a_sum_w2_withholding", "x": 60, "y": 830, "type": "SUM", "form_origin": "W2", "inputs": ["W2:*:box2"], "target": "1040:0:25a"}, {"id": "1040_25b_sum_1099_withholding", "x": 60, "y": 940, "type": "SUM", "form_origin": "1099", "inputs": ["1099:*:federal_income_tax_withheld"], "target": "1040:0:25b"}, {"id": "1040_28_from_schedule8812", "x": 60, "y": 1050, "type": "EQUALS", "form_origin": "Schedule8812", "inputs": ["Schedule8812:0:line_for_1040_28"], "target": "1040:0:28"}, {"id": "1040_29_matches_8863_8", "x": 60, "y": 1160, "type": "EQUALS", "form_origin": "8863", "inputs": ["8863:0:8"], "target": "1040:0:29"}, {"id": "1040_sr_18_sum", "x": 60, "y": 1270, "type": "SUM", "form_origin": "1040-SR", "inputs": ["1040-SR:0:13c", "1040-SR:0:17"], "target": "1040-SR:0:18"}, {"id": "schedule1_25_sum", "x": 60, "y": 1380, "type": "SUM", "form_origin": "Schedule1", "inputs": ["Schedule1:0:24a", "Schedule1:0:24b", "Schedule1:0:24c", "Schedule1:0:24d", "Schedule1:0:24e", "Schedule1:0:24f", "Schedule1:0:24g", "Schedule1:0:24h", "Schedule1:0:24i", "Schedule1:0:24j", "Schedule1:0:24k", "Schedule1:0:24l", "Schedule1:0:24m", "Schedule1:0:24n", "Schedule1:0:24o", "Schedule1:0:24p", "Schedule1:0:24q", "Schedule1:0:24r", "Schedule1:0:24s", "Schedule1:0:24t", "Schedule1:0:24u", "Schedule1:0:24v", "Schedule1:0:24w", "Schedule1:0:24x", "Schedule1:0:24y", "Schedule1:0:24z"], "target": "Schedule1:0:25"}, {"id": "schedule1_9_sum", "x": 60, "y": 1490, "type": "SUM", "form_origin": "Schedule1", "inputs": ["Schedule1:0:8a", "Schedule1:0:8b", "Schedule1:0:8c", "Schedule1:0:8d", "Schedule1:0:8e", "Schedule1:0:8f", "Schedule1:0:8g", "Schedule1:0:8h", "Schedule1:0:8i", "Schedule1:0:8j", "Schedule1:0:8k", "Schedule1:0:8l", "Schedule1:0:8m", "Schedule1:0:8n", "Schedule1:0:8o", "Schedule1:0:8p", "Schedule1:0:8q", "Schedule1:0:8r", "Schedule1:0:8s", "Schedule1:0:8t", "Schedule1:0:8u", "Schedule1:0:8v", "Schedule1:0:8w", "Schedule1:0:8x", "Schedule1:0:8y", "Schedule1:0:8z"], "target": "Schedule1:0:9"}, {"id": "schedule2_17q_equals", "x": 60, "y": 1600, "type": "EQUALS", "form_origin": "8621", "inputs": ["8621:0:24"], "target": "Schedule2:0:17q"}, {"id": "schedule2_19_equals", "x": 60, "y": 1710, "type": "EQUALS", "form_origin": "4255", "inputs": ["4255:0:1d"], "target": "Schedule2:0:19"}, {"id": "schedule2_1d_equals", "x": 60, "y": 1820, "type": "EQUALS", "form_origin": "4255", "inputs": ["4255:0:2a"], "target": "Schedule2:0:1d"}, {"id": "schedule2_7_sum", "x": 60, "y": 1930, "type": "SUM", "form_origin": "Schedule2", "inputs": ["Schedule2:0:5", "Schedule2:0:6"], "target": "Schedule2:0:7"}, {"id": "schedule3_14_sum", "x": 60, "y": 2040, "type": "SUM", "form_origin": "Schedule3", "inputs": ["Schedule3:0:13a", "Schedule3:0:13b", "Schedule3:0:13c", "Schedule3:0:13d", "Schedule3:0:13e", "Schedule3:0:13f", "Schedule3:0:13g", "Schedule3:0:13h", "Schedule3:0:13i", "Schedule3:0:13j", "Schedule3:0:13k", "Schedule3:0:13l", "Schedule3:0:13m", "Schedule3:0:13n", "Schedule3:0:13o", "Schedule3:0:13p", "Schedule3:0:13q", "Schedule3:0:13r", "Schedule3:0:13s", "Schedule3:0:13t", "Schedule3:0:13u", "Schedule3:0:13v", "Schedule3:0:13w", "Schedule3:0:13x", "Schedule3:0:13y", "Schedule3:0:13z"], "target": "Schedule3:0:14"}, {"id": "schedule3_2_equals", "x": 60, "y": 2150, "type": "EQUALS", "form_origin": "2441", "inputs": ["2441:0:11"], "target": "Schedule3:0:2"}, {"id": "schedule3_3_equals", "x": 60, "y": 2260, "type": "EQUALS", "form_origin": "8863", "inputs": ["8863:0:19"], "target": "Schedule3:0:3"}, {"id": "schedule3_5a_equals", "x": 60, "y": 2370, "type": "EQUALS", "form_origin": "5695", "inputs": ["5695:0:15"], "target": "Schedule3:0:5a"}, {"id": "schedule3_5b_equals", "x": 60, "y": 2480, "type": "EQUALS", "form_origin": "5695", "inputs": ["5695:0:32"], "target": "Schedule3:0:5b"}, {"id": "schedule3_6l_equals", "x": 60, "y": 2590, "type": "EQUALS", "form_origin": "8978", "inputs": ["8978:0:14"], "target": "Schedule3:0:6l"}, {"id": "schedulea_14_sum", "x": 60, "y": 2700, "type": "SUM", "form_origin": "ScheduleA", "inputs": ["ScheduleA:0:11", "ScheduleA:0:12", "ScheduleA:0:13"], "target": "ScheduleA:0:14"}, {"id": "schedulea_5d_sum", "x": 60, "y": 2810, "type": "SUM", "form_origin": "ScheduleA", "inputs": ["ScheduleA:0:5a", "ScheduleA:0:5b", "ScheduleA:0:5c"], "target": "ScheduleA:0:5d"}, {"id": "schedulea_7_sum", "x": 60, "y": 2920, "type": "SUM", "form_origin": "ScheduleA", "inputs": ["ScheduleA:0:5e", "ScheduleA:0:6"], "target": "ScheduleA:0:7"}, {"id": "schedulea_8e_sum", "x": 60, "y": 3030, "type": "SUM", "form_origin": "ScheduleA", "inputs": ["ScheduleA:0:8a", "ScheduleA:0:8b", "ScheduleA:0:8c"], "target": "ScheduleA:0:8e"}, {"id": "schedulec_28_sum", "x": 60, "y": 3140, "type": "SUM", "form_origin": "ScheduleC", "inputs": ["ScheduleC:0:8", "ScheduleC:0:27b"], "target": "ScheduleC:0:28"}, {"id": "schedulec_40_sum", "x": 60, "y": 3250, "type": "SUM", "form_origin": "ScheduleC", "inputs": ["ScheduleC:0:35", "ScheduleC:0:36", "ScheduleC:0:37", "ScheduleC:0:38", "ScheduleC:0:39"], "target": "ScheduleC:0:40"}, {"id": "schedulec_7_sum", "x": 60, "y": 3360, "type": "SUM", "form_origin": "ScheduleC", "inputs": ["ScheduleC:0:5", "ScheduleC:0:6"], "target": "ScheduleC:0:7"}, {"id": "scheduled_15_sum", "x": 60, "y": 3470, "type": "SUM", "form_origin": "ScheduleD", "inputs": ["ScheduleD:0:8a", "ScheduleD:0:8b", "ScheduleD:0:8c", "ScheduleD:0:8d", "ScheduleD:0:8e", "ScheduleD:0:8f", "ScheduleD:0:8g", "ScheduleD:0:8h", "ScheduleD:0:8i", "ScheduleD:0:8j", "ScheduleD:0:8k", "ScheduleD:0:8l", "ScheduleD:0:8m", "ScheduleD:0:8n", "ScheduleD:0:8o", "ScheduleD:0:8p", "ScheduleD:0:8q", "ScheduleD:0:8r", "ScheduleD:0:8s", "ScheduleD:0:8t", "ScheduleD:0:8u", "ScheduleD:0:8v", "ScheduleD:0:8w", "ScheduleD:0:8x", "ScheduleD:0:8y", "ScheduleD:0:8z", "ScheduleD:0:9", "ScheduleD:0:10", "ScheduleD:0:11", "ScheduleD:0:12", "ScheduleD:0:13", "ScheduleD:0:14"], "target": "ScheduleD:0:15"}, {"id": "scheduled_7_sum", "x": 60, "y": 3580, "type": "SUM", "form_origin": "ScheduleD", "inputs": ["ScheduleD:0:1a", "ScheduleD:0:1b", "ScheduleD:0:1c", "ScheduleD:0:1d", "ScheduleD:0:1e", "ScheduleD:0:1f", "ScheduleD:0:1g", "ScheduleD:0:1h", "ScheduleD:0:1i", "ScheduleD:0:1j", "ScheduleD:0:1k", "ScheduleD:0:1l", "ScheduleD:0:1m", "ScheduleD:0:1n", "ScheduleD:0:1o", "ScheduleD:0:1p", "ScheduleD:0:1q", "ScheduleD:0:1r", "ScheduleD:0:1s", "ScheduleD:0:1t", "ScheduleD:0:1u", "ScheduleD:0:1v", "ScheduleD:0:1w", "ScheduleD:0:1x", "ScheduleD:0:1y", "ScheduleD:0:1z", "ScheduleD:0:2", "ScheduleD:0:3", "ScheduleD:0:4", "ScheduleD:0:5", "ScheduleD:0:6"], "target": "ScheduleD:0:7"}, {"id": "schedulee_20_sum", "x": 60, "y": 3690, "type": "SUM", "form_origin": "ScheduleE", "inputs": ["ScheduleE:0:5", "ScheduleE:0:6", "ScheduleE:0:7", "ScheduleE:0:8", "ScheduleE:0:9", "ScheduleE:0:10", "ScheduleE:0:11", "ScheduleE:0:12", "ScheduleE:0:13", "ScheduleE:0:14", "ScheduleE:0:15", "ScheduleE:0:16", "ScheduleE:0:17", "ScheduleE:0:18", "ScheduleE:0:19"], "target": "ScheduleE:0:20"}, {"id": "schedulee_32_sum", "x": 60, "y": 3800, "type": "SUM", "form_origin": "ScheduleE", "inputs": ["ScheduleE:0:30", "ScheduleE:0:31"], "target": "ScheduleE:0:32"}, {"id": "schedulee_37_sum", "x": 60, "y": 3910, "type": "SUM", "form_origin": "ScheduleE", "inputs": ["ScheduleE:0:35", "ScheduleE:0:36"], "target": "ScheduleE:0:37"}, {"id": "schedulee_42_sum_optional", "x": 60, "y": 4020, "type": "SUM", "form_origin": "4835", "inputs": ["4835:0:7", "K1-1065:*:box14_code_B", "K1-1120S:*:box17_code_AN", "K1-1041:*:box14_code_F"], "target": "ScheduleE:0:42"}, {"id": "scheduleh_26_sum", "x": 60, "y": 4130, "type": "SUM", "form_origin": "ScheduleH", "inputs": ["ScheduleH:0:16", "ScheduleH:0:25"], "target": "ScheduleH:0:26"}, {"id": "scheduleh_8_sum", "x": 60, "y": 4240, "type": "SUM", "form_origin": "ScheduleH", "inputs": ["ScheduleH:0:2", "ScheduleH:0:4", "ScheduleH:0:6", "ScheduleH:0:7"], "target": "ScheduleH:0:8"}, {"id": "schedulese_12_sum", "x": 60, "y": 4350, "type": "SUM", "form_origin": "ScheduleSE", "inputs": ["ScheduleSE:0:10", "ScheduleSE:0:11"], "target": "ScheduleSE:0:12"}, {"id": "schedulese_1_sum_optional", "x": 60, "y": 4460, "type": "SUM", "form_origin": "ScheduleF", "inputs": ["ScheduleF:0:34", "K1-1065:*:box14_code_B"], "target": "ScheduleSE:0:1"}, {"id": "schedulese_2_sum_optional", "x": 60, "y": 4570, "type": "SUM", "form_origin": "ScheduleC", "inputs": ["ScheduleC:0:31", "K1-1065:*:box14_code_A"], "target": "ScheduleSE:0:2"}, {"id": "schedulese_6_sum", "x": 60, "y": 4680, "type": "SUM", "form_origin": "ScheduleSE", "inputs": ["ScheduleSE:0:4c", "ScheduleSE:0:5b"], "target": "ScheduleSE:0:6"}, {"id": "schedulese_8b_equals", "x": 60, "y": 4790, "type": "EQUALS", "form_origin": "4137", "inputs": ["4137:0:10"], "target": "ScheduleSE:0:8b"}, {"id": "schedulese_8c_equals", "x": 60, "y": 4900, "type": "EQUALS", "form_origin": "8919", "inputs": ["8919:0:10"], "target": "ScheduleSE:0:8c"}, {"id": "1040_1z_sum", "x": 400, "y": 60, "type": "SUM", "form_origin": "1040", "inputs": ["1040:0:1a", "1040:0:1b", "1040:0:1c", "1040:0:1d", "1040:0:1e", "1040:0:1f", "1040:0:1g", "1040:0:1h"], "target": "1040:0:1z"}, {"id": "1040_25d_sum", "x": 400, "y": 170, "type": "SUM", "form_origin": "1040", "inputs": ["1040:0:25a", "1040:0:25b", "1040:0:25c"], "target": "1040:0:25d"}, {"id": "schedule1_26_sum", "x": 400, "y": 280, "type": "SUM", "form_origin": "Schedule1", "inputs": ["Schedule1:0:11", "Schedule1:0:12", "Schedule1:0:13", "Schedule1:0:14", "Schedule1:0:15", "Schedule1:0:16", "Schedule1:0:17", "Schedule1:0:18", "Schedule1:0:19", "Schedule1:0:20", "Schedule1:0:21", "Schedule1:0:22", "Schedule1:0:23", "Schedule1:0:25"], "target": "Schedule1:0:26"}, {"id": "schedule1_10_sum", "x": 400, "y": 390, "type": "SUM", "form_origin": "Schedule1", "inputs": ["Schedule1:0:1", "Schedule1:0:2", "Schedule1:0:3", "Schedule1:0:4", "Schedule1:0:5", "Schedule1:0:6", "Schedule1:0:7", "Schedule1:0:9"], "target": "Schedule1:0:10"}, {"id": "schedule2_18_sum", "x": 400, "y": 500, "type": "SUM", "form_origin": "Schedule2", "inputs": ["Schedule2:0:17a", "Schedule2:0:17b", "Schedule2:0:17c", "Schedule2:0:17d", "Schedule2:0:17e", "Schedule2:0:17f", "Schedule2:0:17g", "Schedule2:0:17h", "Schedule2:0:17i", "Schedule2:0:17j", "Schedule2:0:17k", "Schedule2:0:17l", "Schedule2:0:17m", "Schedule2:0:17n", "Schedule2:0:17o", "Schedule2:0:17p", "Schedule2:0:17q", "Schedule2:0:17r", "Schedule2:0:17s", "Schedule2:0:17t", "Schedule2:0:17u", "Schedule2:0:17v", "Schedule2:0:17w", "Schedule2:0:17x", "Schedule2:0:17y", "Schedule2:0:17z"], "target": "Schedule2:0:18"}, {"id": "schedule2_1z_sum", "x": 400, "y": 610, "type": "SUM", "form_origin": "Schedule2", "inputs": ["Schedule2:0:1a", "Schedule2:0:1b", "Schedule2:0:1c", "Schedule2:0:1d", "Schedule2:0:1e", "Schedule2:0:1f", "Schedule2:0:1g", "Schedule2:0:1h", "Schedule2:0:1i", "Schedule2:0:1j", "Schedule2:0:1k", "Schedule2:0:1l", "Schedule2:0:1m", "Schedule2:0:1n", "Schedule2:0:1o", "Schedule2:0:1p", "Schedule2:0:1q", "Schedule2:0:1r", "Schedule2:0:1s", "Schedule2:0:1t", "Schedule2:0:1u", "Schedule2:0:1v", "Schedule2:0:1w", "Schedule2:0:1x", "Schedule2:0:1y"], "target": "Schedule2:0:1z"}, {"id": "schedule3_15_sum", "x": 400, "y": 720, "type": "SUM", "form_origin": "Schedule3", "inputs": ["Schedule3:0:9", "Schedule3:0:10", "Schedule3:0:11", "Schedule3:0:12", "Schedule3:0:14"], "target": "Schedule3:0:15"}, {"id": "schedule3_7_sum", "x": 400, "y": 830, "type": "SUM", "form_origin": "Schedule3", "inputs": ["Schedule3:0:6a", "Schedule3:0:6b", "Schedule3:0:6c", "Schedule3:0:6d", "Schedule3:0:6e", "Schedule3:0:6f", "Schedule3:0:6g", "Schedule3:0:6h", "Schedule3:0:6i", "Schedule3:0:6j", "Schedule3:0:6k", "Schedule3:0:6l", "Schedule3:0:6m", "Schedule3:0:6n", "Schedule3:0:6o", "Schedule3:0:6p", "Schedule3:0:6q", "Schedule3:0:6r", "Schedule3:0:6s", "Schedule3:0:6t", "Schedule3:0:6u", "Schedule3:0:6v", "Schedule3:0:6w", "Schedule3:0:6x", "Schedule3:0:6y", "Schedule3:0:6z"], "target": "Schedule3:0:7"}, {"id": "schedulea_10_sum", "x": 400, "y": 940, "type": "SUM", "form_origin": "ScheduleA", "inputs": ["ScheduleA:0:8e", "ScheduleA:0:9"], "target": "ScheduleA:0:10"}, {"id": "scheduled_16_sum", "x": 400, "y": 1050, "type": "SUM", "form_origin": "ScheduleD", "inputs": ["ScheduleD:0:7", "ScheduleD:0:15"], "target": "ScheduleD:0:16"}, {"id": "schedulee_41_sum", "x": 400, "y": 1160, "type": "SUM", "form_origin": "ScheduleE", "inputs": ["ScheduleE:0:26", "ScheduleE:0:32", "ScheduleE:0:37", "ScheduleE:0:39", "ScheduleE:0:40"], "target": "ScheduleE:0:41"}, {"id": "schedulese_3_sum", "x": 400, "y": 1270, "type": "SUM", "form_origin": "ScheduleSE", "inputs": ["ScheduleSE:0:1a", "ScheduleSE:0:1b", "ScheduleSE:0:2"], "target": "ScheduleSE:0:3"}, {"id": "schedulese_8d_sum", "x": 400, "y": 1380, "type": "SUM", "form_origin": "ScheduleSE", "inputs": ["ScheduleSE:0:8a", "ScheduleSE:0:8b", "ScheduleSE:0:8c"], "target": "ScheduleSE:0:8d"}, {"id": "1040_10_matches_schedule1_26", "x": 740, "y": 60, "type": "EQUALS", "form_origin": "Schedule1", "inputs": ["Schedule1:0:26"], "target": "1040:0:10"}, {"id": "1040_8_matches_schedule1_10", "x": 740, "y": 170, "type": "EQUALS", "form_origin": "Schedule1", "inputs": ["Schedule1:0:10"], "target": "1040:0:8"}, {"id": "schedule2_21_sum", "x": 740, "y": 280, "type": "SUM", "form_origin": "Schedule2", "inputs": ["Schedule2:0:4", "Schedule2:0:7", "Schedule2:0:8", "Schedule2:0:9", "Schedule2:0:10", "Schedule2:0:11", "Schedule2:0:12", "Schedule2:0:13", "Schedule2:0:14", "Schedule2:0:15", "Schedule2:0:16", "Schedule2:0:18", "Schedule2:0:19"], "target": "Schedule2:0:21"}, {"id": "schedule2_3_sum", "x": 740, "y": 390, "type": "SUM", "form_origin": "Schedule2", "inputs": ["Schedule2:0:1z", "Schedule2:0:2"], "target": "Schedule2:0:3"}, {"id": "1040_31_matches_schedule3_15", "x": 740, "y": 500, "type": "EQUALS", "form_origin": "Schedule3", "inputs": ["Schedule3:0:15"], "target": "1040:0:31"}, {"id": "schedule3_8_sum", "x": 740, "y": 610, "type": "SUM", "form_origin": "Schedule3", "inputs": ["Schedule3:0:1", "Schedule3:0:2", "Schedule3:0:3", "Schedule3:0:4", "Schedule3:0:5a", "Schedule3:0:5b", "Schedule3:0:7"], "target": "Schedule3:0:8"}, {"id": "1040_9_sum", "x": 1080, "y": 60, "type": "SUM", "form_origin": "1040", "inputs": ["1040:0:1z", "1040:0:2b", "1040:0:3b", "1040:0:4b", "1040:0:5b", "1040:0:6b", "1040:0:7", "1040:0:8"], "target": "1040:0:9"}, {"id": "1040_23_matches_schedule2_21", "x": 1080, "y": 170, "type": "EQUALS", "form_origin": "Schedule2", "inputs": ["Schedule2:0:21"], "target": "1040:0:23"}, {"id": "1040_17_matches_schedule2_3", "x": 1080, "y": 280, "type": "EQUALS", "form_origin": "Schedule2", "inputs": ["Schedule2:0:3"], "target": "1040:0:17"}, {"id": "1040_32_sum", "x": 1080, "y": 390, "type": "SUM", "form_origin": "1040", "inputs": ["1040:0:27", "1040:0:28", "1040:0:29", "1040:0:31"], "target": "1040:0:32"}, {"id": "1040_20_matches_schedule3_8", "x": 1080, "y": 500, "type": "EQUALS", "form_origin": "Schedule3", "inputs": ["Schedule3:0:8"], "target": "1040:0:20"}, {"id": "1040_11_difference", "x": 1420, "y": 60, "type": "DIFFERENCE", "form_origin": "1040", "inputs": ["1040:0:9", "1040:0:10"], "target": "1040:0:11"}, {"id": "1040_18_sum", "x": 1420, "y": 170, "type": "SUM", "form_origin": "1040", "inputs": ["1040:0:16", "1040:0:17"], "target": "1040:0:18"}, {"id": "1040_33_sum", "x": 1420, "y": 280, "type": "SUM", "form_origin": "1040", "inputs": ["1040:0:25d", "1040:0:26", "1040:0:32"], "target": "1040:0:33"}, {"id": "1040_21_sum", "x": 1420, "y": 390, "type": "SUM", "form_origin": "1040", "inputs": ["1040:0:19", "1040:0:20"], "target": "1040:0:21"}, {"id": "1040_15_difference", "x": 1760, "y": 60, "type": "MAX", "form_origin": "1040", "inputs": ["1040:0:11", "1040:0:14"], "target": "1040:0:15"}, {"id": "1040_22_difference", "x": 1760, "y": 170, "type": "MAX", "form_origin": "1040", "inputs": ["1040:0:18", "1040:0:21"], "target": "1040:0:22"}, {"id": "1040_24_sum", "x": 2100, "y": 60, "type": "SUM", "form_origin": "1040", "inputs": ["1040:0:22", "1040:0:23"], "target": "1040:0:24"}, {"id": "1040_34_difference", "x": 2440, "y": 60, "type": "DIFFERENCE", "form_origin": "1040", "inputs": ["1040:0:33", "1040:0:24"], "target": "1040:0:34"}, {"id": "1040_37_difference", "x": 2440, "y": 170, "type": "DIFFERENCE", "form_origin": "1040", "inputs": ["1040:0:24", "1040:0:33"], "target": "1040:0:37"}], "edges": [{"source": "schedule1_26_sum", "target": "1040_10_matches_schedule1_26"}, {"source": "1040_9_sum", "target": "1040_11_difference"}, {"source": "1040_10_matches_schedule1_26", "target": "1040_11_difference"}, {"source": "1040_11_difference", "target": "1040_15_difference"}, {"source": "1040_14_sum_subfields", "target": "1040_15_difference"}, {"source": "schedule2_3_sum", "target": "1040_17_matches_schedule2_3"}, {"source": "1040_17_matches_schedule2_3", "target": "1040_18_sum"}, {"source": "1040_1a_sum_w2_box1", "target": "1040_1z_sum"}, {"source": "1040_1e_matches_2441_26", "target": "1040_1z_sum"}, {"source": "1040_1f_matches_8839_29", "target": "1040_1z_sum"}, {"source": "1040_1g_matches_8919_6", "target": "1040_1z_sum"}, {"source": "schedule3_8_sum", "target": "1040_20_matches_schedule3_8"}, {"source": "1040_19_from_schedule8812", "target": "1040_21_sum"}, {"source": "1040_20_matches_schedule3_8", "target": "1040_21_sum"}, {"source": "1040_18_sum", "target": "1040_22_difference"}, {"source": "1040_21_sum", "target": "1040_22_difference"}, {"source": "schedule2_21_sum", "target": "1040_23_matches_schedule2_21"}, {"source": "1040_22_difference", "target": "1040_24_sum"}, {"source": "1040_23_matches_schedule2_21", "target": "1040_24_sum"}, {"source": "1040_25a_sum_w2_withholding", "target": "1040_25d_sum"}, {"source": "1040_25b_sum_1099_withholding", "target": "1040_25d_sum"}, {"source": "schedule3_15_sum", "target": "1040_31_matches_schedule3_15"}, {"source": "1040_28_from_schedule8812", "target": "1040_32_sum"}, {"source": "1040_29_matches_8863_8", "target": "1040_32_sum"}, {"source": "1040_31_matches_schedule3_15", "target": "1040_32_sum"}, {"source": "1040_25d_sum", "target": "1040_33_sum"}, {"source": "1040_32_sum", "target": "1040_33_sum"}, {"source": "1040_33_sum", "target": "1040_34_difference"}, {"source": "1040_33_sum", "target": "1040_37_difference"}, {"source": "1040_24_sum", "target": "1040_34_difference"}, {"source": "1040_24_sum", "target": "1040_37_difference"}, {"source": "schedule1_10_sum", "target": "1040_8_matches_schedule1_10"}, {"source": "1040_1z_sum", "target": "1040_9_sum"}, {"source": "1040_8_matches_schedule1_10", "target": "1040_9_sum"}, {"source": "schedule1_9_sum", "target": "schedule1_10_sum"}, {"source": "schedule1_25_sum", "target": "schedule1_26_sum"}, {"source": "schedule2_17q_equals", "target": "schedule2_18_sum"}, {"source": "schedule2_1d_equals", "target": "schedule2_1z_sum"}, {"source": "schedule2_7_sum", "target": "schedule2_21_sum"}, {"source": "schedule2_18_sum", "target": "schedule2_21_sum"}, {"source": "schedule2_19_equals", "target": "schedule2_21_sum"}, {"source": "schedule2_1z_sum", "target": "schedule2_3_sum"}, {"source": "schedule3_14_sum", "target": "schedule3_15_sum"}, {"source": "schedule3_6l_equals", "target": "schedule3_7_sum"}, {"source": "schedule3_2_equals", "target": "schedule3_8_sum"}, {"source": "schedule3_3_equals", "target": "schedule3_8_sum"}, {"source": "schedule3_5a_equals", "target": "schedule3_8_sum"}, {"source": "schedule3_5b_equals", "target": "schedule3_8_sum"}, {"source": "schedule3_7_sum", "target": "schedule3_8_sum"}, {"source": "schedulea_8e_sum", "target": "schedulea_10_sum"}, {"source": "scheduled_7_sum", "target": "scheduled_16_sum"}, {"source": "scheduled_15_sum", "target": "scheduled_16_sum"}, {"source": "schedulee_32_sum", "target": "schedulee_41_sum"}, {"source": "schedulee_37_sum", "target": "schedulee_41_sum"}, {"source": "schedulese_2_sum_optional", "target": "schedulese_3_sum"}, {"source": "schedulese_8b_equals", "target": "schedulese_8d_sum"}, {"source": "schedulese_8c_equals", "target": "schedulese_8d_sum"}]};
+    const byId = new Map(data.nodes.map(n => [n.id, n]));
+    const formPalette = {
+      "1040": "#2f6fed",
+      "W2": "#1f9d6e",
+      "Schedule1": "#d87b1f",
+      "Schedule2": "#a75aff",
+      "Schedule3": "#2fb8a8",
+      "Schedule8812": "#e06f8b",
+      "8863": "#c24aa2",
+      "8995": "#8a7a2f",
+      "8995-A": "#6f8f2a",
+      "8839": "#2a8f6f",
+      "8919": "#8f5a2a",
+      "2441": "#2a6f8f",
+      "1099": "#7a4ae0",
+      "UNKNOWN": "#3d4e77",
+      "DEFAULT": "#3d4e77"
+    };
+
+    const edgeLayer = document.getElementById("edges");
+    const nodeLayer = document.getElementById("nodes");
+    const edgeList = document.getElementById("edgeList");
+    const legend = document.getElementById("legend");
+
+    function drawLegend() {
+      const forms = [...new Set(data.nodes.map(n => n.form_origin))].sort();
+      legend.innerHTML = forms.map(f => {
+        const color = formPalette[f] || formPalette.DEFAULT;
+        return `<span style="display:inline-flex; align-items:center; margin-right:10px; margin-bottom:6px;">
+          <span style="display:inline-block; width:10px; height:10px; background:${color}; border-radius:2px; margin-right:5px;"></span>${f}
+        </span>`;
+      }).join("");
+    }
+
+    function drawNode(node) {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", node.x);
+      rect.setAttribute("y", node.y);
+      rect.setAttribute("width", 250);
+      rect.setAttribute("height", 52);
+      rect.setAttribute("rx", 8);
+      rect.setAttribute("fill", formPalette[node.form_origin] || formPalette.DEFAULT);
+      rect.setAttribute("stroke", "#ffffff33");
+
+      const tip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      const inputsText = node.inputs.length ? node.inputs.join(", ") : "(none)";
+      tip.textContent = `Rule: ${node.id}
+Type: ${node.type}
+Target: ${node.target || "(none)"}
+Inputs: ${inputsText}`;
+      rect.appendChild(tip);
+
+      const t1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t1.setAttribute("x", node.x + 10);
+      t1.setAttribute("y", node.y + 22);
+      t1.setAttribute("class", "label");
+      t1.textContent = node.id;
+
+      const t2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t2.setAttribute("x", node.x + 10);
+      t2.setAttribute("y", node.y + 39);
+      t2.setAttribute("class", "label");
+      t2.textContent = `${node.form_origin} | ${node.type}`;
+
+      g.appendChild(rect);
+      g.appendChild(t1);
+      g.appendChild(t2);
+      nodeLayer.appendChild(g);
+    }
+
+    function drawEdge(edge, i) {
+      const s = byId.get(edge.source);
+      const t = byId.get(edge.target);
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const sx = s.x + 250, sy = s.y + 26, tx = t.x, ty = t.y + 26;
+      const c1 = sx + 70, c2 = tx - 70;
+      p.setAttribute("d", `M ${sx} ${sy} C ${c1} ${sy}, ${c2} ${ty}, ${tx} ${ty}`);
+      p.setAttribute("stroke", "#7f94ca");
+      p.setAttribute("stroke-width", "2");
+      p.setAttribute("fill", "none");
+      p.setAttribute("marker-end", "url(#arrow)");
+      p.dataset.id = String(i);
+      edgeLayer.appendChild(p);
+
+      const item = document.createElement("div");
+      item.className = "item";
+      item.textContent = `${i+1}. ${edge.source} -> ${edge.target}`;
+      item.dataset.id = String(i);
+      item.onclick = () => activate(i);
+      edgeList.appendChild(item);
+    }
+
+    function activate(i) {
+      document.querySelectorAll(".item").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll("path[data-id]").forEach(p => {
+        p.setAttribute("stroke", "#7f94ca");
+        p.setAttribute("stroke-width", "2");
+      });
+      const li = document.querySelector(`.item[data-id='${i}']`);
+      const path = document.querySelector(`path[data-id='${i}']`);
+      if (li) li.classList.add("active");
+      if (path) {
+        path.setAttribute("stroke", "#ffd166");
+        path.setAttribute("stroke-width", "4");
+      }
+    }
+
+    data.nodes.forEach(drawNode);
+    data.edges.forEach(drawEdge);
+    drawLegend();
+  </script>
+</body>
+</html>
