@@ -3,26 +3,46 @@
 
 # Backend 
 
-## Updater
+## Updater (Abigail)
 
 Retrieves necessary forms from [IRS.gov](irs.gov).
 
 
-## Golden Datasets & Database
+## Golden Datasets & Database (Abigail & Nolan)
 
 Contains all reference files and persisted data (sql). 
 
-## Rulesets
+## Golden Ruleset(s) (Daniel & Jahleel)
 
 JSON files encoding form/field relationships. Used to verify compliance.
 
-## Graph Creation
+## New Graph Creation (Daniel)
 
-Scripts handling creation of new rulesets. 
+Scripts/Agent(s) handling creation of new rulesets. 
 
-## Compliance Scripts
+
+## Compliance Scripts (Everyone)
+
 
 Scripts verifying compliance using input data (user form/s) and ruleset.
+
+### XML Validation (Nolan & Kirin)
+
+Ensures XML matches XSD.
+
+#### Repair Agent (Kirin)
+
+Corrects repairable syntax errors.
+
+#### Value Dictionary (Jahleel)
+
+Builds runtime dictionary of form values.
+
+
+### Calculation Check (Jahleel & Daniel)
+
+Utilizes value_dict (.json for now) and ruleset to verify compliance (.py script).
+
 
 # Tests
 
