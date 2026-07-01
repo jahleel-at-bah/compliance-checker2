@@ -31,11 +31,18 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 from typing import Dict, Any, Optional
 
+
+import configparser
+
+cfg = configparser.ConfigParser()
+cfg.read("../../config.ini")
+
+
 # ------- Configuration -------
-RECURSIVE_SCAN = False  # Set True to scan subdirectories
-OUTPUT_FILENAME = "../json_dir/user_values.json"
-MAPPING_FILENAME = "line_mappings.json"
-STRICT_LINES = False  # If True, skip values without a known line code
+RECURSIVE_SCAN = cfg.getboolean("dict_builder", "RECURSIVE_SCAN", fallback = False)  # Set True to scan subdirectories
+OUTPUT_FILENAME = cfg.get("dict_builder", "OUTPUT_FILENAME", fallback = "")
+MAPPING_FILENAME = cfg.get("dict_builder", "MAPPING_FILENAME", fallback = "")
+STRICT_LINES = cfg.getboolean("dict_builder", "STRICT_LINES", fallback = False)  # If True, skip values without a known line code
 # ----------------------------
 
 # ------- Built-in default line mappings (starter set; expand per year) -------
