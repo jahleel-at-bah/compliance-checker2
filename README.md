@@ -1,126 +1,135 @@
 # compliance-checker
 
-`compliance-checker` builds and validates a deterministic rule graph for U.S. tax form consistency checks.
-It extracts line relationships from IRS PDFs, converts them into a dependency DAG, and runs rule validation
-with root-cause tracing.
+`compliance-checker` is a tax-form rule graph project. It extracts deterministic relationships from IRS form PDFs, builds a dependency DAG, and validates facts using topological (Kahn-style) traversal with root-cause tracing.
 
-## Repository Purpose
+## Purpose
 
-This repository is designed to support:
+The repository currently supports:
 
-- deterministic extraction of rule relationships from tax forms (currently focused on 2024 Form 1040 and related forms)
-- graph-based dependency modeling using Kahn-style traversal
-- validation of filer facts against extracted rules
-- investigation workflows for adding schedule/personal-form coverage through review artifacts
-- visual inspection of traversal DAGs via generated HTML visualizations
+- building relationship graphs from 2024 form text (currently 1040-focused)
+- transforming relationships into traversal-ready graph artifacts
+- validating numeric form facts against graph rules
+- generating review-only candidate connections for schedule and personal forms
+- visualizing rule dependency DAGs in browser-friendly HTML
 
-## Current Repository Structure
+## Actual Directory Structure (Current)
 
 ```text
 .
+├─ README.md
+├─ .gitignore
 ├─ docs/
+│  ├─ components.md
 │  └─ relationship_graph_extraction_lessons.md
-├─ src/
-│  ├─ backend/
-│  │  ├─ graphs/
-│  │  │  ├─ current/
-│  │  │  │  ├─ relationships_graph.json
-│  │  │  │  └─ traversal_graph.json
-│  │  │  └─ archive/
-│  │  │     ├─ sample_1040_2024_relationship_graph.json
-│  │  │     ├─ sample_1040_2024_traversal_graph.json
-│  │  │     └─ sample_1040_w2_2024_relationship_graph.pre_schedule_merge.json
-│  │  ├─ reference/
-│  │  │  └─ irs/2024/*.pdf
-│  │  ├─ review/
-│  │  │  ├─ additional_schedule_connections_2024_review.json
-│  │  │  ├─ additional_personal_forms_connections_2024_review.json
-│  │  │  ├─ sample_1040_w2_2024_relationship_graph.json
-│  │  │  └─ sample_1040_w2_2024_traversal_graph.json
-│  │  └─ scripts/
-│  │     ├─ generate_1040_relationship_graph.py
-│  │     ├─ generate_1040_traversal_json.py
-│  │     ├─ generate_traversal_json.py
-│  │     ├─ extract_schedule_connections_review.py
-│  │     ├─ extract_personal_forms_connections_review.py
-│  │     ├─ run_kahn_validation.py
-│  │     └─ visualize_traversal_dag.py
-│  └─ frontend/
-│     └─ visualizations/
-│        ├─ current_traversal_dag.html
-│        ├─ 1040_traversal_dag.html
-│        └─ 1040_w2_2024_traversal_dag.html
-└─ README.md
+└─ src/
+   ├─ backend/
+   │  ├─ scripts/
+   │  ├─ graphs/
+   │  │  ├─ current/
+   │  │  └─ archive/
+   │  ├─ review/
+   │  ├─ reference/
+   │  │  └─ irs/2024/
+   │  ├─ graph-creation/        (legacy/mirrored copy of graph assets + scripts)
+   │  ├─ data/                  (scaffold: form-pdfs, instructions, sql, xsds)
+   │  ├─ rulesets/              (scaffold: champion + archive)
+   │  ├─ compliance-scripts/    (scaffold)
+   │  ├─ form-validation/       (scaffold)
+   │  └─ updater/               (scaffold)
+   ├─ frontend/
+   │  └─ visualizations/
+   └─ tests/
+      ├─ unit/
+      └─ integration/
 ```
 
-## Key Artifacts and What They Mean
+## Folder/File Functions
 
-- `src/backend/graphs/current/relationships_graph.json`
-  - canonical ruleset currently used as the latest approved relationship graph.
-- `src/backend/graphs/current/traversal_graph.json`
-  - canonical traversal-ready graph (includes adjacency, in-degree, topological order, cyclic markers).
+- `docs/components.md`
+  - high-level component planning notes and ownership references.
+- `docs/relationship_graph_extraction_lessons.md`
+  - extraction heuristics and QA lessons for expanding form coverage.
+
+- `src/backend/scripts/`
+  - active Python scripts for graph generation, traversal generation, validation, review extraction, and visualization.
+- `src/backend/graphs/current/`
+  - current canonical graph artifacts used as latest baseline (`relationships_graph.json`, `traversal_graph.json`).
 - `src/backend/graphs/archive/`
-  - historical snapshots and intermediate baselines.
-- `src/backend/review/*.json`
-  - review-only candidate/working artifacts; these are not automatically promoted to canonical graphs.
+  - historical snapshots/intermediate graph versions.
+- `src/backend/review/`
+  - review-only candidate and working graph outputs; not automatically promoted to canonical.
+- `src/backend/reference/irs/2024/`
+  - downloaded IRS PDFs used as deterministic extraction sources.
 
-## Functionalities by Script
+- `src/backend/graph-creation/`
+  - mirrored/legacy workspace containing parallel copies of scripts, graphs, review files, and IRS references.
+  - kept for continuity with older paths; primary active paths are under `src/backend/` root folders listed above.
+
+- `src/backend/data/`
+  - scaffold placeholders for persisted data inputs/outputs (`form-pdfs`, `instructions`, `sql`, `xsds`).
+- `src/backend/rulesets/`
+  - scaffold placeholders for future promoted rulesets (`champion`, `archive`).
+- `src/backend/compliance-scripts/`
+  - scaffold placeholder for future compliance execution scripts.
+- `src/backend/form-validation/`
+  - scaffold placeholder for XML/schema and validation logic.
+- `src/backend/updater/`
+  - scaffold placeholder for form retrieval/update tooling.
+
+- `src/frontend/visualizations/`
+  - generated HTML DAG visualizations (`current_traversal_dag.html` and scenario snapshots).
+- `src/tests/unit/`, `src/tests/integration/`
+  - placeholders for unit and integration tests (currently scaffolded with `.gitkeep`).
+
+## Script Functions (Active)
 
 - `src/backend/scripts/generate_1040_relationship_graph.py`
-  - parses 2024 Form 1040 PDF text (`pypdf`) and builds deterministic rules (`SUM`, `DIFFERENCE`, `MAX`, `EQUALS`, `ANY_OF`) plus rule dependencies.
+  - parse 1040 PDF text and emit deterministic rule relationships + rule dependency edges.
 - `src/backend/scripts/generate_1040_traversal_json.py`
-  - converts the 1040 sample relationship graph into traversal-ready JSON via Kahn ordering.
+  - build traversal-ready graph from the 1040 sample relationship graph.
 - `src/backend/scripts/generate_traversal_json.py`
-  - generic version of traversal generation for any ruleset JSON (`--ruleset`, `--output`).
+  - generic traversal builder for any ruleset JSON (`--ruleset`, `--output`).
 - `src/backend/scripts/extract_schedule_connections_review.py`
-  - extracts review-only candidate schedule connections and arithmetic from schedule PDFs.
+  - produce review candidates from schedule PDFs.
 - `src/backend/scripts/extract_personal_forms_connections_review.py`
-  - extracts review-only candidate connections from additional personal-return forms.
+  - produce review candidates from personal-return form PDFs.
 - `src/backend/scripts/run_kahn_validation.py`
-  - validates facts against a ruleset in topological order, annotating failures and root-cause propagation.
+  - evaluate rules against fact values and report failures, root causes, and propagation.
 - `src/backend/scripts/visualize_traversal_dag.py`
-  - renders an interactive HTML DAG view from traversal JSON.
+  - render interactive DAG HTML from traversal JSON.
 
-## Core Workflows
+## Typical Workflows
 
-### 1) Build 1040 Relationship + Traversal + Visualization
+1) Build canonical relationship/traversal artifacts:
 
 ```bash
 python src/backend/scripts/generate_1040_relationship_graph.py
 python src/backend/scripts/generate_1040_traversal_json.py
-python src/backend/scripts/visualize_traversal_dag.py
 ```
 
-### 2) Build Traversal for Any Existing Ruleset
+2) Build traversal for any ruleset and render DAG:
 
 ```bash
-python src/backend/scripts/generate_traversal_json.py --ruleset <path/to/ruleset.json> --output <path/to/traversal.json>
-python src/backend/scripts/visualize_traversal_dag.py --traversal <path/to/traversal.json> --output <path/to/output.html>
+python src/backend/scripts/generate_traversal_json.py --ruleset <ruleset.json> --output <traversal.json>
+python src/backend/scripts/visualize_traversal_dag.py --traversal <traversal.json> --output <dag.html>
 ```
 
-### 3) Generate Review Candidates for Expansion
+3) Run validation:
+
+```bash
+python src/backend/scripts/run_kahn_validation.py --ruleset <ruleset.json> --facts <facts.json> --output <result.json>
+```
+
+4) Generate review artifacts for expansion:
 
 ```bash
 python src/backend/scripts/extract_schedule_connections_review.py
 python src/backend/scripts/extract_personal_forms_connections_review.py
 ```
 
-Outputs:
+## Conventions
 
-- `src/backend/review/additional_schedule_connections_2024_review.json`
-- `src/backend/review/additional_personal_forms_connections_2024_review.json`
-
-### 4) Run Validation and Root-Cause Analysis
-
-```bash
-python src/backend/scripts/run_kahn_validation.py --ruleset <ruleset.json> --facts <facts.json> --output <result.json>
-```
-
-## Notes and Conventions
-
-- The extraction path is deterministic and pattern/heuristic-driven (not LLM-driven).
-- Traversal/evaluation logic is generic; extraction heuristics are currently centered on 2024 1040 ecosystems.
-- Wildcard keys use `*` to represent all instances of a form in a return.
-  - Example: `W2:*:box2` aggregates withholding across all W-2s.
-- Design and QA guidance for extending extraction coverage is documented in:
-  - `docs/relationship_graph_extraction_lessons.md`
+- extraction is deterministic and rule/pattern-driven
+- wildcard keys use `*` for multi-instance form aggregation (example: `W2:*:box2`)
+- `current` graph artifacts represent the latest canonical baseline
+- `review` outputs are for human approval before graph promotion
