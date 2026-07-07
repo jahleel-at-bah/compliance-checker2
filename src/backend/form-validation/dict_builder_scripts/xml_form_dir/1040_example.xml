@@ -1,0 +1,58 @@
+# PowerShell 5+ / 7+ compatible
+# This builds a multipart/form-data POST with the "files" field set to the XML content.
+
+$xml = @'
+<IRS1040 documentId="1040-001" referenceDocumentId="">
+    <IndividualReturnFilingStatusCd>1</IndividualReturnFilingStatusCd>
+    <VirtualCurAcquiredDurTYInd>false</VirtualCurAcquiredDurTYInd>
+    <TotalBoxesCheckedCnt>0</TotalBoxesCheckedCnt>
+    <TotalExemptPrimaryAndSpouseCnt>1</TotalExemptPrimaryAndSpouseCnt>
+    <TotalExemptionsCnt>1</TotalExemptionsCnt>
+    <WagesAmt referenceDocumentId="W2-001" referenceDocumentName="IRSW2">1000000</WagesAmt>
+    <WagesSalariesAndTipsAmt>72000</WagesSalariesAndTipsAmt>
+    <TotalIncomeAmt>72000</TotalIncomeAmt>
+    <TotalAdjustmentsAmt>0</TotalAdjustmentsAmt>
+    <AdjustedGrossIncomeAmt>72000</AdjustedGrossIncomeAmt>
+    <TotalItemizedOrStandardDedAmt>14600</TotalItemizedOrStandardDedAmt>
+    <TotalDeductionsAmt>14600</TotalDeductionsAmt>
+    <TaxableIncomeAmt>57400</TaxableIncomeAmt>
+    <TaxAmt>8028</TaxAmt>
+    <TotalTaxBeforeCrAndOthTaxesAmt>8028</TotalTaxBeforeCrAndOthTaxesAmt>
+    <TotalCreditsAmt>0</TotalCreditsAmt>
+    <TaxLessCreditsAmt>8028</TaxLessCreditsAmt>
+    <TotalOtherTaxesAmt>0</TotalOtherTaxesAmt>
+    <TotalTaxAmt>8028</TotalTaxAmt>
+    <FormW2WithheldTaxAmt>10800</FormW2WithheldTaxAmt>
+    <WithholdingTaxAmt>10800</WithholdingTaxAmt>
+    <RefundableCreditsAmt>0</RefundableCreditsAmt>
+    <TotalPaymentsAmt>10800</TotalPaymentsAmt>
+    <OverpaidAmt>2772</OverpaidAmt>
+    <RefundAmt>2772</RefundAmt>
+    <OwedAmt>0</OwedAmt>
+    <ThirdPartyDesigneeInd>false</ThirdPartyDesigneeInd>
+    <PrimaryOccupationTxt>Software Engineer</PrimaryOccupationTxt>
+    <RefundProductCd>NO FINANCIAL PRODUCT</RefundProductCd>
+</IRS1040>
+'@
+
+# Build the multipart form with the XML as "files"
+$bytes = [System.Text.Encoding]::UTF8.GetBytes($xml)
+$streamContent = New-Object System.Net.Http.ByteArrayContent($bytes)
+$streamContent.Headers.ContentType = [System.Net.Http.Headers.MediaTypeHeaderValue]::Parse("application/xml")
+
+# Optional: set a filename for the part (helps some servers)
+$disposition = New-Object System.Net.Http.Headers.ContentDispositionHeaderValue("form-data")
+$disposition.Name = "files"
+$disposition.FileName = "input.xml"
+$streamContent.Headers.ContentDisposition = $disposition
+
+$multipart = New-Object System.Net.Http.MultipartFormDataContent
+$multipart.Add($streamContent, "files", "input.xml")
+
+$client = New-Object System.Net.Http.HttpClient
+$response = $client.PostAsync("http://localhost:8000/parse", $multipart).Result
+$body = $response.Content.ReadAsStringAsync().Result
+
+Write-Host "Status: $($response.StatusCode)"
+Write-Host "Response:"
+Write-Output $body
