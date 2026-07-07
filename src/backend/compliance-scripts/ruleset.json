@@ -1,0 +1,411 @@
+{
+  "rules": [
+    {
+      "rule_id": "1040_10_matches_schedule1_26",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule1:0:26"
+      ],
+      "target": "1040:0:10",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 10 (2024)"
+    },
+    {
+      "rule_id": "1040_11_difference",
+      "type": "DIFFERENCE",
+      "inputs": [
+        "1040:0:9",
+        "1040:0:10"
+      ],
+      "target": "1040:0:11",
+      "tolerance": 1,
+      "formula": "input_0 - input_1",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 11 (2024)"
+    },
+    {
+      "rule_id": "1040_14_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:12",
+        "1040:0:13"
+      ],
+      "target": "1040:0:14",
+      "tolerance": 1,
+      "notes": "Printed-form arithmetic: Add lines 12 and 13.",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 14 (2024)"
+    },
+    {
+      "rule_id": "1040_15_difference",
+      "type": "MAX",
+      "inputs": [
+        "1040:0:11",
+        "1040:0:14"
+      ],
+      "target": "1040:0:15",
+      "tolerance": 1,
+      "formula": "max(input_0 - input_1, 0)",
+      "notes": "Two-step operation: subtract line 14 from line 11, then floor at 0.",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 15 (2024)"
+    },
+    {
+      "rule_id": "1040_17_matches_schedule2_3",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule2:0:3"
+      ],
+      "target": "1040:0:17",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 17 (2024)"
+    },
+    {
+      "rule_id": "1040_18_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:16",
+        "1040:0:17"
+      ],
+      "target": "1040:0:18",
+      "tolerance": 1,
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 18 (2024)"
+    },
+    {
+      "rule_id": "1040_1a_sum_w2_box1",
+      "type": "SUM",
+      "inputs": [
+        "W2:*:box1"
+      ],
+      "target": "1040:0:1a",
+      "tolerance": 1,
+      "relationship_scope": "cross_form",
+      "aggregation_scope": "all_instances",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 1a (2024)"
+    },
+    {
+      "rule_id": "1040_1e_matches_2441_26",
+      "type": "EQUALS",
+      "inputs": [
+        "2441:0:26"
+      ],
+      "target": "1040:0:1e",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 1e (2024)"
+    },
+    {
+      "rule_id": "1040_1f_matches_8839_29",
+      "type": "EQUALS",
+      "inputs": [
+        "8839:0:29"
+      ],
+      "target": "1040:0:1f",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 1f (2024)"
+    },
+    {
+      "rule_id": "1040_1g_matches_8919_6",
+      "type": "EQUALS",
+      "inputs": [
+        "8919:0:6"
+      ],
+      "target": "1040:0:1g",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 1g (2024)"
+    },
+    {
+      "rule_id": "1040_1z_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:1a",
+        "1040:0:1b",
+        "1040:0:1c",
+        "1040:0:1d",
+        "1040:0:1e",
+        "1040:0:1f",
+        "1040:0:1g",
+        "1040:0:1h"
+      ],
+      "target": "1040:0:1z",
+      "tolerance": 1,
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 1z (2024)"
+    },
+    {
+      "rule_id": "1040_20_matches_schedule3_8",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule3:0:8"
+      ],
+      "target": "1040:0:20",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 20 (2024)"
+    },
+    {
+      "rule_id": "1040_21_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:19",
+        "1040:0:20"
+      ],
+      "target": "1040:0:21",
+      "tolerance": 1,
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 21 (2024)"
+    },
+    {
+      "rule_id": "1040_22_difference",
+      "type": "MAX",
+      "inputs": [
+        "1040:0:18",
+        "1040:0:21"
+      ],
+      "target": "1040:0:22",
+      "tolerance": 1,
+      "formula": "max(input_0 - input_1, 0)",
+      "notes": "Two-step: subtract line 21 from line 18, floor at 0.",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 22 (2024)"
+    },
+    {
+      "rule_id": "1040_23_matches_schedule2_21",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule2:0:21"
+      ],
+      "target": "1040:0:23",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 23 (2024)"
+    },
+    {
+      "rule_id": "1040_24_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:22",
+        "1040:0:23"
+      ],
+      "target": "1040:0:24",
+      "tolerance": 1,
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 24 (2024)"
+    },
+    {
+      "rule_id": "1040_25a_sum_w2_withholding",
+      "type": "SUM",
+      "inputs": [
+        "W2:*:box2"
+      ],
+      "target": "1040:0:25a",
+      "tolerance": 1,
+      "relationship_scope": "cross_form",
+      "aggregation_scope": "all_instances",
+      "notes": "Federal income tax withheld from Form W-2 box 2.",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 25a (2024)"
+    },
+    {
+      "rule_id": "1040_25b_sum_1099_withholding",
+      "type": "SUM",
+      "inputs": [
+        "1099:*:box4"
+      ],
+      "target": "1040:0:25b",
+      "tolerance": 1,
+      "relationship_scope": "cross_form",
+      "aggregation_scope": "all_instances",
+      "notes": "Federal income tax withheld from Form 1099-MISC box 4.",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 25b (2024)"
+    },
+    {
+      "rule_id": "1040_25d_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:25a",
+        "1040:0:25b",
+        "1040:0:25c"
+      ],
+      "target": "1040:0:25d",
+      "tolerance": 1,
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 25d (2024)"
+    },
+    {
+      "rule_id": "1040_29_matches_8863_8",
+      "type": "EQUALS",
+      "inputs": [
+        "8863:0:8"
+      ],
+      "target": "1040:0:29",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 29 (2024)"
+    },
+    {
+      "rule_id": "1040_31_matches_schedule3_15",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule3:0:15"
+      ],
+      "target": "1040:0:31",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 31 (2024)"
+    },
+    {
+      "rule_id": "1040_32_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:27",
+        "1040:0:28",
+        "1040:0:29",
+        "1040:0:31"
+      ],
+      "target": "1040:0:32",
+      "tolerance": 1,
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 32 (2024)"
+    },
+    {
+      "rule_id": "1040_33_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:25d",
+        "1040:0:26",
+        "1040:0:32"
+      ],
+      "target": "1040:0:33",
+      "tolerance": 1,
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 33 (2024)"
+    },
+    {
+      "rule_id": "1040_34_difference",
+      "type": "DIFFERENCE",
+      "inputs": [
+        "1040:0:33",
+        "1040:0:24"
+      ],
+      "target": "1040:0:34",
+      "tolerance": 1,
+      "formula": "input_0 - input_1",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 34 (2024)"
+    },
+    {
+      "rule_id": "1040_37_difference",
+      "type": "DIFFERENCE",
+      "inputs": [
+        "1040:0:24",
+        "1040:0:33"
+      ],
+      "target": "1040:0:37",
+      "tolerance": 1,
+      "formula": "input_0 - input_1",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 37 (2024)"
+    },
+    {
+      "rule_id": "1040_8_matches_schedule1_10",
+      "type": "EQUALS",
+      "inputs": [
+        "Schedule1:0:10"
+      ],
+      "target": "1040:0:8",
+      "tolerance": 0,
+      "relationship_scope": "cross_form",
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 8 (2024)"
+    },
+    {
+      "rule_id": "1040_9_sum",
+      "type": "SUM",
+      "inputs": [
+        "1040:0:1z",
+        "1040:0:2b",
+        "1040:0:3b",
+        "1040:0:4b",
+        "1040:0:5b",
+        "1040:0:6b",
+        "1040:0:7",
+        "1040:0:8"
+      ],
+      "target": "1040:0:9",
+      "tolerance": 1,
+      "severity": "hard_fail",
+      "source_type": "form_line",
+      "coverage_class": "arithmetic",
+      "citation": "Form 1040 line 9 (2024)"
+    }
+  ]
+}
