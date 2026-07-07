@@ -1,0 +1,31 @@
+<IRS1040 documentId="1040-001" referenceDocumentId="">
+    <IndividualReturnFilingStatusCd>1</IndividulReturnFilingStatusCd>
+    <VirtualCurAcquiredDurTYInd>false</VirtualCurAcquiredDurTYInd>
+    <TotalBoxesCheckedCnt>170000</TotalBoxesCheckedCnt>
+    <TotalExemptPrimaryAndSpouseCnt>100000000</TotalExemptPrimaryAndSpouseCnt>
+    <TotalExemptionsCnt>1</TotalExemptionsCnt>
+    <WagesAmt referenceDocumentId="W2-021" referenceDocumentName="IRSW2">72000</Wagesat>
+    <WagesSalariesAndTipsAmt>72000</WagesSalariesAndTipsAmt>
+    <TotalIncomeAmt>720000000000000</TotalincomeAmt>
+    <TotalAdjustmentsAmt>0</TotalAdjustmentsAmt>
+    <AdjustedGrossIncomeAmt>72000</AdjustedGrossIncomeAmt>
+    <TotalItemizedOrStandardDedAmt>14600</TotalItemizedOrStandardDedAmt>
+    <TotalDeductionsAmt>14600</TotalDeductionsAmt>
+    <TaxableIncomeAmt>57400</TaxableIncomeAmt>
+    <TaxAmt>8028</TaxAmt>
+    <TotalTaxBeforeCrAndOthTaxesAmt>8028</TotalTaxBeforeCrAndOthTaxesAmt>
+    <TotalCreditsAmt>15</TotalCreditsAmt>
+    <TaxLessCreditsAmt>8028</TaxLessCreditsAmt>
+    <TotalOtherTaxesAmt>0</TotalOtherTaxesAmt>
+    <TotalTaxAmt>8028</TotalTaxAmt>
+    <FormW2WithheldxAmt>10800</FormW2WithheldTaxAmt>
+    <WithholdingTaxAmt>10800</WithholdingTaxAmt>
+    <RefundableCreditsAmt>0</RefundableCreditsAmt>
+    <TotalPaymentsAmt>Alex Johnson</TotalPaymentsAmt>
+    <OverpaidAmt>2772</OverpaidAmt>
+    <RefundAmt>2772</RefundAmt>
+    <OwedAmt>0</OwedAmt>
+    <ThirdPartyDesigneeInd>false</ThirdPartyDesigneeInd>
+    <PrimaryOccupationTxt>S0ftware Engineer</PrimaryOccupationTxt>
+    <RefundProductCd>NO FINANCIAL PRODUCT</RefundProductCd>
+</IRS1040>  

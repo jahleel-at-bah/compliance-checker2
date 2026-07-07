@@ -35,7 +35,7 @@ from typing import Dict, Any, Optional
 import configparser
 
 cfg = configparser.ConfigParser()
-cfg.read("../../config.ini")
+cfg.read("../../../config.ini")
 
 
 # ------- Configuration -------
